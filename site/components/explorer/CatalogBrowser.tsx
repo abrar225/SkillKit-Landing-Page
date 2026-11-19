@@ -1,8 +1,10 @@
 "use client";
 
-import { useDeferredValue, useEffect, useMemo, useState } from "react";
+import { useDeferredValue, useEffect, useMemo, useRef, useState } from "react";
+import { gsap } from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useSearchParams } from "next/navigation";
-import { ArrowDownUp, BookOpen, Grid2X2, List, Search, X } from "lucide-react";
+import { ArrowDownUp, BookOpen, Boxes, Grid2X2, List, Search, X } from "lucide-react";
 import type { Domain, Resource, Skill } from "@/lib/registry";
 import { searchResources, searchSkills } from "@/lib/search";
 import {
@@ -13,6 +15,8 @@ import {
 } from "@/lib/catalog";
 import { SkillCard } from "./SkillCard";
 import { ResourceCard } from "./ResourceCard";
+
+gsap.registerPlugin(ScrollTrigger);
 
 type Props = {
   mode: "skills" | "resources";
@@ -31,6 +35,7 @@ export function CatalogBrowser({
   generatedAt,
 }: Props) {
   const params = useSearchParams();
+  const resultsGrid = useRef<HTMLDivElement>(null);
   const query = params.get("q") ?? "";
   const group = params.get("category") ?? "all";
   const collection = params.get("collection") ?? "all";
@@ -118,6 +123,39 @@ export function CatalogBrowser({
     sort,
     views,
   ]);
+  useEffect(() => {
+    const grid = resultsGrid.current;
+    if (!grid || layout === "list") return;
+    const media = gsap.matchMedia(grid);
+    media.add("(prefers-reduced-motion: no-preference)", () => {
+      const art = grid.querySelectorAll<HTMLElement>(".catalog-artwork");
+      if (!art.length) return;
+      const triggers = ScrollTrigger.batch(Array.from(art), {
+        once: true,
+        start: "top 94%",
+        batchMax: 4,
+        onEnter: (cards) => {
+          gsap.fromTo(cards,
+            { clipPath: "inset(0 0 13% 0 round 8px)" },
+            {
+              clipPath: "inset(0 0 0% 0 round 8px)",
+              duration: 0.62,
+              stagger: 0.065,
+              ease: "power3.out",
+              clearProps: "clipPath",
+            }
+          );
+        },
+      });
+      return () => {
+        triggers.forEach((trigger) => trigger.kill());
+        gsap.killTweensOf(art, "clipPath");
+        art.forEach((cover) => cover.style.removeProperty("clip-path"));
+      };
+    });
+    return () => media.revert();
+  }, [result, visible, layout]);
+
   const total = mode === "skills" ? skills.length : resources.length;
   const activeFilters =
     group !== "all" ||
@@ -128,18 +166,14 @@ export function CatalogBrowser({
   return (
     <div className={`page-wrap catalog-page ${mode}-catalog`}>
       <div className="page-heading">
-        <div className="heading-kicker">
-          <BookOpen size={15} /> The library / {mode}
-        </div>
-        <h1>
-          {mode === "skills"
-            ? "Skills for the way you work."
-            : "A toolkit worth exploring."}
-        </h1>
+        <span className="catalog-masthead-art" aria-hidden="true">
+          {mode === "skills" ? <BookOpen strokeWidth={1} /> : <Boxes strokeWidth={1} />}
+        </span>
+        <h1>{mode === "skills" ? "Agent skills" : "Developer resources"}</h1>
         <p>
           {mode === "skills"
-            ? `${skills.length} skills from the people and projects behind them. Pick a task, meet the source, and read the full instructions.`
-            : `${resources.length} libraries, tools, references, and collections. Browse by category and find the right fit for your project.`}
+            ? `${skills.length} instructions you can browse by task, domain, and included files.`
+            : `${resources.length} tools, libraries, and references. Filter by category or pricing.`}
         </p>
         <span className="snapshot">
           Catalog snapshot{" "}
@@ -308,15 +342,12 @@ export function CatalogBrowser({
           </div>
           {collection === "viewed" && mode === "skills" && (
             <p className="collection-note">
-              Ranked by instruction views in this browser. These are local
-              counts, not global usage or installs.
+              Ranked by instruction views in this browser.
             </p>
           )}
           {collection === "recent" && mode === "skills" && (
             <p className="collection-note">
-              Sorted by the retrieval date in SOURCE.json. Skills with the same
-              date are listed alphabetically; this is not their upstream release
-              date.
+              Sorted by catalog retrieval date, then by skill ID for entries with the same date.
             </p>
           )}
           {activeFilters && (
@@ -333,6 +364,7 @@ export function CatalogBrowser({
           )}
           <div
             className={`catalog-grid ${layout === "list" ? "list-layout" : ""} ${mode === "resources" ? "resource-grid" : ""}`}
+            ref={resultsGrid}
             aria-busy={query !== deferredQuery}
           >
             {result
@@ -358,8 +390,8 @@ export function CatalogBrowser({
               <Search size={30} />
               <h2>
                 {collection === "viewed"
-                  ? "Your library starts here."
-                  : "Nothing in this corner yet."}
+                  ? "No skills viewed yet"
+                  : "No matching results"}
               </h2>
               <p>
                 {collection === "viewed"

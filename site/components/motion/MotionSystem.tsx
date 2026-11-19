@@ -72,9 +72,9 @@ export function MotionSystem() {
     const move = (event: PointerEvent) => {
       if (event.pointerType === "touch") return;
       const target = event.target instanceof Element ? event.target : null;
-      const interactive = target?.closest('a,button,[role="button"]');
+      const interactive = target?.closest("[data-cursor]");
       ring.dataset.active = interactive ? "true" : "false";
-      ring.dataset.visible = "true";
+      ring.dataset.visible = interactive ? "true" : "false";
       if (label.current)
         label.current.textContent = interactive
           ? (interactive.getAttribute("data-cursor") ??
@@ -89,10 +89,14 @@ export function MotionSystem() {
     document.addEventListener("pointermove", move, { passive: true });
     document.addEventListener("pointerleave", hide);
     document.addEventListener("keydown", hide);
+    document.addEventListener("pointerdown", hide, { passive: true });
+    window.addEventListener("scroll", hide, { passive: true });
     return () => {
       document.removeEventListener("pointermove", move);
       document.removeEventListener("pointerleave", hide);
       document.removeEventListener("keydown", hide);
+      document.removeEventListener("pointerdown", hide);
+      window.removeEventListener("scroll", hide);
       gsap.killTweensOf(ring);
     };
   }, [pathname]);

@@ -4,7 +4,10 @@ import { ArrowUpRight } from "lucide-react";
 import type { Resource } from "@/lib/registry";
 import { CatalogArtwork, SourceLogo, sourceMedia } from "./CatalogArtwork";
 export function ResourceCard({ resource }: { resource: Resource }) {
-  const host = new URL(resource.url).hostname.replace(/^www\./, "");
+  const url = new URL(resource.url);
+  const host = url.hostname.replace(/^www\./, "");
+  const repository = url.pathname.split("/").filter(Boolean).slice(0, 2);
+  const source = host === "github.com" && repository.length === 2 ? repository.join("/") : host;
   return (
     <motion.article
       layout="position"
@@ -14,6 +17,7 @@ export function ResourceCard({ resource }: { resource: Resource }) {
       <a
         href={resource.url}
         className="catalog-art-link"
+        aria-label={resource.name}
         target="_blank"
         rel="noreferrer"
         data-cursor="Visit"
@@ -29,9 +33,11 @@ export function ResourceCard({ resource }: { resource: Resource }) {
         <div className="tile-source">
           <SourceLogo
             src={sourceMedia("resources", resource.id)?.logo}
-            name={resource.name}
+            name={source}
           />
-          <span>{host}</span>
+          <a href={resource.url} className="tile-credit" title={source} target="_blank" rel="noreferrer">
+            {source} <ArrowUpRight size={11} aria-hidden="true" />
+          </a>
           <span className="tile-pricing">{resource.pricing}</span>
         </div>
         <span className="tile-domain">{resource.type.replace(/-/g, " ")}</span>

@@ -5,6 +5,7 @@ const path = require("node:path");
 const site = path.resolve(__dirname, "..");
 const root = path.resolve(site, "..");
 const media = require("../lib/media-manifest.json");
+const verified = require("../lib/verified-skill-sources.json");
 const skills = JSON.parse(
   fs.readFileSync(path.join(root, "registry/skills.json"), "utf8"),
 ).skills;
@@ -20,7 +21,14 @@ test("every catalog item has source media metadata; all cached images are contai
     for (const entry of entries) {
       const source = media[kind][entry.id];
       assert.ok(source, entry.id);
-      assert.match(source.sourceUrl, /^https:\/\//);
+      if (kind === "resources") assert.equal(source.sourceUrl, entry.url);
+      else {
+        const provenance = JSON.parse(fs.readFileSync(path.join(root, entry.path, "SOURCE.json"), "utf8"));
+        const upstream = entry.upstream?.url ?? (verified[entry.id] ? `https://github.com/${verified[entry.id].repo}` : provenance.url);
+        assert.equal(source.sourceUrl, upstream, entry.id);
+        assert.equal(source.banner, undefined, entry.id);
+        if (!upstream) assert.deepEqual(source, {}, entry.id);
+      }
       for (const key of ["logo", "banner"])
         if (source[key]) {
           assert.match(

@@ -16,13 +16,8 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
       <main id="main-content">{children}</main>
       <footer className="site-footer">
         <section className="footer-invitation">
-          <p>A starting point for whatever comes next.</p>
-          <h2>
-            Make your
-            <br />
-            <em>next move.</em>
-          </h2>
-          <ActionLink href="/skills">Find your starting point</ActionLink>
+          <h2>Browse the <em>skill library.</em></h2>
+          <ActionLink href="/skills">Browse skills</ActionLink>
           <span className="footer-orbits" aria-hidden="true">
             <i />
             <i />

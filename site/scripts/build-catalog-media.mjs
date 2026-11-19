@@ -17,7 +17,10 @@ const MAX_BYTES = 2 * 1024 * 1024;
 const TIMEOUT_MS = 8000;
 const CONCURRENCY = 8;
 const headers = { 'User-Agent': 'SkillsLibraryCatalogMedia/1.0 (+https://github.com/abrar225/SkillKit)', Accept: 'text/html,image/*;q=0.9,*/*;q=0.5' };
-const [skillsFile, resourcesFile] = await Promise.all(['skills', 'resources'].map(name => fs.readFile(path.join(repoDir, `registry/${name}.json`), 'utf8').then(JSON.parse)));
+const [skillsFile, resourcesFile, verifiedSkills] = await Promise.all([
+  ...['skills', 'resources'].map(name => fs.readFile(path.join(repoDir, `registry/${name}.json`), 'utf8').then(JSON.parse)),
+  fs.readFile(path.join(siteDir, 'lib/verified-skill-sources.json'), 'utf8').then(JSON.parse),
+]);
 await fs.mkdir(outputDir, { recursive: true });
 const report = { generatedAt: new Date().toISOString(), policy: { concurrency: CONCURRENCY, timeoutMs: TIMEOUT_MS, maximumImageBytes: MAX_BYTES }, sources: [], requests: [], counts: {} };
 const manifest = { skills: {}, resources: {} };
@@ -122,7 +125,7 @@ async function download(url) {
   return task;
 }
 async function inspectSource(sourceUrl, github) {
-  const key = github?.page || new URL(sourceUrl).origin;
+  const key = github?.page || sourceUrl;
   if (sourceTasks.has(key)) return sourceTasks.get(key);
   const task = (async () => {
     const record = { sourceUrl: key, errors: [], mediaUrls: {} };
@@ -153,16 +156,24 @@ async function inspectSource(sourceUrl, github) {
   sourceTasks.set(key, task);
   return task;
 }
-function sourceForSkill(skill) { return githubIdentity(skill.upstream?.url)?.page || 'https://github.com/abrar225/SkillKit'; }
-// Emit the complete valid shape before network acquisition so consumers never wait for partial schema.
-for (const skill of skillsFile.skills) manifest.skills[skill.id] = { sourceUrl: sourceForSkill(skill) };
-for (const resource of resourcesFile.resources) manifest.resources[resource.id] = { sourceUrl: resource.url };
-await fs.writeFile(manifestPath, JSON.stringify(manifest, null, 2) + '\n');
-await Promise.allSettled([
+async function sourceForSkill(skill) {
+  if (skill.upstream?.url) return skill.upstream.url;
+  const verified = verifiedSkills[skill.id];
+  if (verified) return `https://github.com/${verified.repo}`;
+  if (skill.origin === 'source-page-extraction') {
+    const source = JSON.parse(await fs.readFile(path.join(repoDir, skill.path, 'SOURCE.json'), 'utf8'));
+    return source.url;
+  }
+}
+await Promise.all([
   ...skillsFile.skills.map(async skill => {
-    const sourceUrl = sourceForSkill(skill);
-    const result = await inspectSource(sourceUrl, githubIdentity(sourceUrl));
-    manifest.skills[skill.id] = { ...result, sourceUrl };
+    const sourceUrl = await sourceForSkill(skill);
+    if (!sourceUrl) {
+      manifest.skills[skill.id] = {};
+      return;
+    }
+    const { logo, siteName } = await inspectSource(sourceUrl, githubIdentity(sourceUrl));
+    manifest.skills[skill.id] = { sourceUrl, logo, siteName };
   }),
   ...resourcesFile.resources.map(async resource => {
     const result = await inspectSource(resource.url, githubIdentity(resource.url));

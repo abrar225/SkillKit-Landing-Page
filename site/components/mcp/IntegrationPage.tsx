@@ -20,6 +20,16 @@ import { CopyButton } from "@/components/ui/CopyButton";
 const tools = [
   {
     icon: Search,
+    name: "recommend_workflow",
+    description: "Validate the agent’s understanding of the task and return applicable stages and checks.",
+  },
+  {
+    icon: FileSearch,
+    name: "read_skill_file",
+    description: "Read a supporting text file referenced by a skill.",
+  },
+  {
+    icon: Search,
     name: "search_skills",
     description: "Find instructions by query, domain, or capability.",
   },
@@ -50,7 +60,7 @@ const clients = [
   {
     id: "antigravity",
     label: "Antigravity",
-    file: "MCP server settings",
+    file: "Workspace .agents/mcp_config.json",
   },
 ];
 export function IntegrationPage({
@@ -74,7 +84,7 @@ export function IntegrationPage({
   const serverPath = `${checkout.replace(/\/$/, "")}/bin/mcp-server.js`;
   const config = JSON.stringify(
     {
-      mcpServers: { "skills-library": { command: "node", args: [serverPath] } },
+      mcpServers: { "skillkit": { command: "node", args: [serverPath] } },
     },
     null,
     2,
@@ -121,11 +131,11 @@ export function IntegrationPage({
                 <div className="code-box">
                   <pre>
                     git clone https://github.com/abrar225/SkillKit.git{"\n"}cd
-                    SkillKit{"\n"}npm install
+                    SkillKit{"\n"}npm ci
                   </pre>
                   <CopyButton
                     value={
-                      "git clone https://github.com/abrar225/SkillKit.git\ncd SkillKit\nnpm install"
+                      "git clone https://github.com/abrar225/SkillKit.git\ncd SkillKit\nnpm ci"
                     }
                     compact
                     label="Copy setup commands"
@@ -138,7 +148,7 @@ export function IntegrationPage({
               <div>
                 <h3>Choose a client and set your path</h3>
                 <p>
-                  Enter the absolute path to your cloned Skills folder. Copy the
+                  Enter the absolute path to your SkillKit checkout. Copy the
                   generated configuration into your client’s MCP settings.
                 </p>
                 <label className="checkout-label" htmlFor="checkout-path">
@@ -163,12 +173,10 @@ export function IntegrationPage({
               <div>
                 <h3>Restart and try it</h3>
                 <p>
-                  Restart your client or reload its MCP servers. Then ask your
-                  agent:
+                  Run node bin/vibe-skills.js mcp-check in the checkout. Reload your MCP servers, then ask your agent:
                 </p>
                 <blockquote>
-                  “Search the skills library for debugging workflows, and show
-                  me the instructions and source for one.”
+                  “Design my portfolio website with three case studies and a contact page.”
                 </blockquote>
               </div>
             </li>
@@ -176,9 +184,7 @@ export function IntegrationPage({
           <div className="setup-note">
             <CheckCircle2 size={18} />
             <p>
-              The server runs locally over stdio. Export tools return an
-              installation plan; your agent still needs to run the export
-              command.
+              For everyday requests, add the output of node bin/vibe-skills.js agent-rule to your project instructions. SkillKit runs locally and gives your agent a workflow to follow.
             </p>
           </div>
         </section>
@@ -229,7 +235,7 @@ export function IntegrationPage({
               ? "In Claude Desktop, open Settings → Developer → Edit Config."
               : client === "cursor"
                 ? "Create .cursor/mcp.json in your project, then enable the server in Cursor’s MCP settings."
-                : "Add a stdio server with command “node” and the server path above as its argument. Adapt the JSON wrapper to your client’s schema."}
+                : "Add a stdio server with command “node” and the server path above as its argument. Merge the SkillKit entry into your existing MCP configuration."}
           </p>
           <a
             className="text-link"

@@ -3,457 +3,359 @@
     "orchestrator/find-skills": {
       "sourceUrl": "https://github.com/vercel-labs/skills",
       "siteName": "vercel-labs/skills",
-      "banner": "/catalog/b8cb79de11f8a65ba007b84f.png",
       "logo": "/catalog/6279e457fcf3188cf630c148.png"
     },
     "orchestrator/gravitas": {
-      "sourceUrl": "https://github.com/abrar225/SkillKit",
-      "siteName": "abrar225/SkillKit",
-      "logo": "/catalog/848af50f065ee96f395a2c76.jpg"
+      "sourceUrl": "https://github.com/udaysharmadev/Gravitas",
+      "siteName": "udaysharmadev/Gravitas"
     },
     "orchestrator/grill-me": {
       "sourceUrl": "https://github.com/mattpocock/skills",
       "siteName": "mattpocock/skills",
-      "logo": "/catalog/01471edb44d9e369bd970c3b.png",
-      "banner": "/catalog/fc006db102242f0c0156a3e8.png"
+      "logo": "/catalog/01471edb44d9e369bd970c3b.png"
     },
     "orchestrator/grilling": {
-      "sourceUrl": "https://github.com/abrar225/SkillKit",
-      "siteName": "abrar225/SkillKit",
-      "logo": "/catalog/848af50f065ee96f395a2c76.jpg"
+      "sourceUrl": "https://github.com/mattpocock/skills",
+      "siteName": "mattpocock/skills",
+      "logo": "/catalog/01471edb44d9e369bd970c3b.png"
     },
-    "orchestrator/master-router": {
-      "sourceUrl": "https://github.com/abrar225/SkillKit",
-      "siteName": "abrar225/SkillKit",
-      "logo": "/catalog/848af50f065ee96f395a2c76.jpg"
-    },
+    "orchestrator/master-router": {},
     "orchestrator/model-council": {
       "sourceUrl": "https://github.com/asgeirtj/system_prompts_leaks",
       "siteName": "asgeirtj/system_prompts_leaks",
-      "banner": "/catalog/ee58534d91b9f2b6d32ff40f.png",
       "logo": "/catalog/1f4a3e054a212521c9512a02.jpg"
     },
-    "orchestrator/swarm": {
-      "sourceUrl": "https://github.com/abrar225/SkillKit",
-      "siteName": "abrar225/SkillKit",
-      "logo": "/catalog/848af50f065ee96f395a2c76.jpg"
-    },
+    "orchestrator/swarm": {},
     "orchestrator/context-engineering": {
       "sourceUrl": "https://github.com/addyosmani/agent-skills",
       "siteName": "addyosmani/agent-skills",
-      "logo": "/catalog/c4d2013c8d6c30787941f540.jpg",
-      "banner": "/catalog/9cdad9d4e2c3f39b2dfc526f.png"
+      "logo": "/catalog/c4d2013c8d6c30787941f540.jpg"
     },
     "orchestrator/dispatching-parallel-agents": {
       "sourceUrl": "https://github.com/obra/superpowers",
       "siteName": "obra/superpowers",
-      "logo": "/catalog/5588d99915101b3b5b6cfb7f.jpg",
-      "banner": "/catalog/94c1c941ab7b7ae6b26e2d81.png"
+      "logo": "/catalog/5588d99915101b3b5b6cfb7f.jpg"
     },
     "orchestrator/prompt-engineering-patterns": {
-      "sourceUrl": "https://github.com/abrar225/SkillKit",
-      "siteName": "abrar225/SkillKit",
-      "logo": "/catalog/848af50f065ee96f395a2c76.jpg"
+      "sourceUrl": "https://github.com/wshobson/agents",
+      "siteName": "wshobson/agents"
     },
     "orchestrator/subagent-driven-development": {
       "sourceUrl": "https://github.com/obra/superpowers",
       "siteName": "obra/superpowers",
-      "logo": "/catalog/5588d99915101b3b5b6cfb7f.jpg",
-      "banner": "/catalog/94c1c941ab7b7ae6b26e2d81.png"
+      "logo": "/catalog/5588d99915101b3b5b6cfb7f.jpg"
     },
-    "orchestrator/swarm-monitor": {
-      "sourceUrl": "https://github.com/abrar225/SkillKit",
-      "siteName": "abrar225/SkillKit",
-      "logo": "/catalog/848af50f065ee96f395a2c76.jpg"
-    },
+    "orchestrator/swarm-monitor": {},
     "orchestrator/using-agent-skills": {
       "sourceUrl": "https://github.com/addyosmani/agent-skills",
       "siteName": "addyosmani/agent-skills",
-      "logo": "/catalog/c4d2013c8d6c30787941f540.jpg",
-      "banner": "/catalog/9cdad9d4e2c3f39b2dfc526f.png"
+      "logo": "/catalog/c4d2013c8d6c30787941f540.jpg"
     },
     "planning/brainstorming": {
       "sourceUrl": "https://github.com/obra/superpowers",
       "siteName": "obra/superpowers",
-      "logo": "/catalog/5588d99915101b3b5b6cfb7f.jpg",
-      "banner": "/catalog/94c1c941ab7b7ae6b26e2d81.png"
+      "logo": "/catalog/5588d99915101b3b5b6cfb7f.jpg"
     },
     "planning/planning-and-task-breakdown": {
       "sourceUrl": "https://github.com/addyosmani/agent-skills",
       "siteName": "addyosmani/agent-skills",
-      "logo": "/catalog/c4d2013c8d6c30787941f540.jpg",
-      "banner": "/catalog/9cdad9d4e2c3f39b2dfc526f.png"
+      "logo": "/catalog/c4d2013c8d6c30787941f540.jpg"
     },
     "planning/to-spec": {
       "sourceUrl": "https://github.com/mattpocock/skills",
       "siteName": "mattpocock/skills",
-      "logo": "/catalog/01471edb44d9e369bd970c3b.png",
-      "banner": "/catalog/fc006db102242f0c0156a3e8.png"
+      "logo": "/catalog/01471edb44d9e369bd970c3b.png"
     },
     "planning/vibe-planning-6docs": {
-      "sourceUrl": "https://github.com/abrar225/SkillKit",
-      "siteName": "abrar225/SkillKit",
-      "logo": "/catalog/848af50f065ee96f395a2c76.jpg"
+      "sourceUrl": "https://midi-garment-d51.notion.site/The-6-Documents-You-Need-Before-Vibe-Coding-Any-App-3d313d90aa8f80769b6aecefb5f83f45"
     },
     "planning/writing-plans": {
       "sourceUrl": "https://github.com/obra/superpowers",
       "siteName": "obra/superpowers",
-      "logo": "/catalog/5588d99915101b3b5b6cfb7f.jpg",
-      "banner": "/catalog/94c1c941ab7b7ae6b26e2d81.png"
+      "logo": "/catalog/5588d99915101b3b5b6cfb7f.jpg"
     },
-    "planning/autopilot": {
-      "sourceUrl": "https://github.com/abrar225/SkillKit",
-      "siteName": "abrar225/SkillKit",
-      "logo": "/catalog/848af50f065ee96f395a2c76.jpg"
-    },
+    "planning/autopilot": {},
     "planning/constraint-driven-development": {
       "sourceUrl": "https://github.com/addyosmani/agent-skills",
       "siteName": "addyosmani/agent-skills",
-      "logo": "/catalog/c4d2013c8d6c30787941f540.jpg",
-      "banner": "/catalog/9cdad9d4e2c3f39b2dfc526f.png"
+      "logo": "/catalog/c4d2013c8d6c30787941f540.jpg"
     },
     "planning/executing-plans": {
       "sourceUrl": "https://github.com/obra/superpowers",
       "siteName": "obra/superpowers",
-      "logo": "/catalog/5588d99915101b3b5b6cfb7f.jpg",
-      "banner": "/catalog/94c1c941ab7b7ae6b26e2d81.png"
+      "logo": "/catalog/5588d99915101b3b5b6cfb7f.jpg"
     },
-    "planning/goal": {
-      "sourceUrl": "https://github.com/abrar225/SkillKit",
-      "siteName": "abrar225/SkillKit",
-      "logo": "/catalog/848af50f065ee96f395a2c76.jpg"
-    },
+    "planning/goal": {},
     "planning/greenfield-project-scaffolding": {
       "sourceUrl": "https://github.com/asgeirtj/system_prompts_leaks",
       "siteName": "asgeirtj/system_prompts_leaks",
-      "banner": "/catalog/ee58534d91b9f2b6d32ff40f.png",
       "logo": "/catalog/1f4a3e054a212521c9512a02.jpg"
     },
     "planning/idea-refine": {
       "sourceUrl": "https://github.com/addyosmani/agent-skills",
       "siteName": "addyosmani/agent-skills",
-      "logo": "/catalog/c4d2013c8d6c30787941f540.jpg",
-      "banner": "/catalog/9cdad9d4e2c3f39b2dfc526f.png"
+      "logo": "/catalog/c4d2013c8d6c30787941f540.jpg"
     },
     "planning/interview-me": {
       "sourceUrl": "https://github.com/addyosmani/agent-skills",
       "siteName": "addyosmani/agent-skills",
-      "logo": "/catalog/c4d2013c8d6c30787941f540.jpg",
-      "banner": "/catalog/9cdad9d4e2c3f39b2dfc526f.png"
+      "logo": "/catalog/c4d2013c8d6c30787941f540.jpg"
     },
     "planning/meta-plan": {
       "sourceUrl": "https://github.com/asgeirtj/system_prompts_leaks",
       "siteName": "asgeirtj/system_prompts_leaks",
-      "banner": "/catalog/ee58534d91b9f2b6d32ff40f.png",
       "logo": "/catalog/1f4a3e054a212521c9512a02.jpg"
     },
     "planning/prototype": {
       "sourceUrl": "https://github.com/mattpocock/skills",
       "siteName": "mattpocock/skills",
-      "logo": "/catalog/01471edb44d9e369bd970c3b.png",
-      "banner": "/catalog/fc006db102242f0c0156a3e8.png"
+      "logo": "/catalog/01471edb44d9e369bd970c3b.png"
     },
     "planning/requirements-clarification": {
       "sourceUrl": "https://github.com/asgeirtj/system_prompts_leaks",
       "siteName": "asgeirtj/system_prompts_leaks",
-      "banner": "/catalog/ee58534d91b9f2b6d32ff40f.png",
       "logo": "/catalog/1f4a3e054a212521c9512a02.jpg"
     },
     "planning/research": {
       "sourceUrl": "https://github.com/mattpocock/skills",
       "siteName": "mattpocock/skills",
-      "logo": "/catalog/01471edb44d9e369bd970c3b.png",
-      "banner": "/catalog/fc006db102242f0c0156a3e8.png"
+      "logo": "/catalog/01471edb44d9e369bd970c3b.png"
     },
     "planning/retro": {
       "sourceUrl": "https://github.com/mattpocock/skills",
       "siteName": "mattpocock/skills",
-      "logo": "/catalog/01471edb44d9e369bd970c3b.png",
-      "banner": "/catalog/fc006db102242f0c0156a3e8.png"
+      "logo": "/catalog/01471edb44d9e369bd970c3b.png"
     },
     "planning/spec-driven-development": {
       "sourceUrl": "https://github.com/addyosmani/agent-skills",
       "siteName": "addyosmani/agent-skills",
-      "logo": "/catalog/c4d2013c8d6c30787941f540.jpg",
-      "banner": "/catalog/9cdad9d4e2c3f39b2dfc526f.png"
+      "logo": "/catalog/c4d2013c8d6c30787941f540.jpg"
     },
     "planning/to-tickets": {
       "sourceUrl": "https://github.com/mattpocock/skills",
       "siteName": "mattpocock/skills",
-      "logo": "/catalog/01471edb44d9e369bd970c3b.png",
-      "banner": "/catalog/fc006db102242f0c0156a3e8.png"
+      "logo": "/catalog/01471edb44d9e369bd970c3b.png"
     },
     "planning/triage": {
       "sourceUrl": "https://github.com/mattpocock/skills",
       "siteName": "mattpocock/skills",
-      "logo": "/catalog/01471edb44d9e369bd970c3b.png",
-      "banner": "/catalog/fc006db102242f0c0156a3e8.png"
+      "logo": "/catalog/01471edb44d9e369bd970c3b.png"
     },
     "planning/wait-what": {
       "sourceUrl": "https://github.com/mattpocock/skills",
       "siteName": "mattpocock/skills",
-      "logo": "/catalog/01471edb44d9e369bd970c3b.png",
-      "banner": "/catalog/fc006db102242f0c0156a3e8.png"
+      "logo": "/catalog/01471edb44d9e369bd970c3b.png"
     },
     "planning/wayfinder": {
       "sourceUrl": "https://github.com/mattpocock/skills",
       "siteName": "mattpocock/skills",
-      "logo": "/catalog/01471edb44d9e369bd970c3b.png",
-      "banner": "/catalog/fc006db102242f0c0156a3e8.png"
+      "logo": "/catalog/01471edb44d9e369bd970c3b.png"
     },
     "architecture/codebase-design": {
       "sourceUrl": "https://github.com/mattpocock/skills",
       "siteName": "mattpocock/skills",
-      "logo": "/catalog/01471edb44d9e369bd970c3b.png",
-      "banner": "/catalog/fc006db102242f0c0156a3e8.png"
+      "logo": "/catalog/01471edb44d9e369bd970c3b.png"
     },
     "architecture/documentation-and-adrs": {
       "sourceUrl": "https://github.com/addyosmani/agent-skills",
       "siteName": "addyosmani/agent-skills",
-      "logo": "/catalog/c4d2013c8d6c30787941f540.jpg",
-      "banner": "/catalog/9cdad9d4e2c3f39b2dfc526f.png"
+      "logo": "/catalog/c4d2013c8d6c30787941f540.jpg"
     },
     "architecture/domain-modeling": {
       "sourceUrl": "https://github.com/mattpocock/skills",
       "siteName": "mattpocock/skills",
-      "logo": "/catalog/01471edb44d9e369bd970c3b.png",
-      "banner": "/catalog/fc006db102242f0c0156a3e8.png"
+      "logo": "/catalog/01471edb44d9e369bd970c3b.png"
     },
     "architecture/graphify": {
-      "sourceUrl": "https://github.com/abrar225/SkillKit",
-      "siteName": "abrar225/SkillKit",
-      "logo": "/catalog/848af50f065ee96f395a2c76.jpg"
+      "sourceUrl": "https://github.com/Graphify-Labs/graphify",
+      "siteName": "Graphify-Labs/graphify"
     },
     "architecture/improve-codebase-architecture": {
       "sourceUrl": "https://github.com/mattpocock/skills",
       "siteName": "mattpocock/skills",
-      "logo": "/catalog/01471edb44d9e369bd970c3b.png",
-      "banner": "/catalog/fc006db102242f0c0156a3e8.png"
+      "logo": "/catalog/01471edb44d9e369bd970c3b.png"
     },
     "architecture/api-and-interface-design": {
       "sourceUrl": "https://github.com/addyosmani/agent-skills",
       "siteName": "addyosmani/agent-skills",
-      "logo": "/catalog/c4d2013c8d6c30787941f540.jpg",
-      "banner": "/catalog/9cdad9d4e2c3f39b2dfc526f.png"
+      "logo": "/catalog/c4d2013c8d6c30787941f540.jpg"
     },
     "engineering-ops/code-review": {
       "sourceUrl": "https://github.com/mattpocock/skills",
       "siteName": "mattpocock/skills",
-      "logo": "/catalog/01471edb44d9e369bd970c3b.png",
-      "banner": "/catalog/fc006db102242f0c0156a3e8.png"
+      "logo": "/catalog/01471edb44d9e369bd970c3b.png"
     },
     "engineering-ops/code-review-and-quality": {
       "sourceUrl": "https://github.com/addyosmani/agent-skills",
       "siteName": "addyosmani/agent-skills",
-      "logo": "/catalog/c4d2013c8d6c30787941f540.jpg",
-      "banner": "/catalog/9cdad9d4e2c3f39b2dfc526f.png"
+      "logo": "/catalog/c4d2013c8d6c30787941f540.jpg"
     },
     "engineering-ops/code-simplification": {
       "sourceUrl": "https://github.com/addyosmani/agent-skills",
       "siteName": "addyosmani/agent-skills",
-      "logo": "/catalog/c4d2013c8d6c30787941f540.jpg",
-      "banner": "/catalog/9cdad9d4e2c3f39b2dfc526f.png"
+      "logo": "/catalog/c4d2013c8d6c30787941f540.jpg"
     },
     "engineering-ops/karpathy-guidelines": {
       "sourceUrl": "https://github.com/multica-ai/andrej-karpathy-skills",
       "siteName": "multica-ai/andrej-karpathy-skills",
-      "banner": "/catalog/b50323dd6858ae2314e1396a.png",
       "logo": "/catalog/97069d77851e3138d6327cda.png"
     },
     "engineering-ops/systematic-debugging": {
       "sourceUrl": "https://github.com/obra/superpowers",
       "siteName": "obra/superpowers",
-      "logo": "/catalog/5588d99915101b3b5b6cfb7f.jpg",
-      "banner": "/catalog/94c1c941ab7b7ae6b26e2d81.png"
+      "logo": "/catalog/5588d99915101b3b5b6cfb7f.jpg"
     },
     "engineering-ops/tdd": {
-      "sourceUrl": "https://github.com/abrar225/SkillKit",
-      "siteName": "abrar225/SkillKit",
-      "logo": "/catalog/848af50f065ee96f395a2c76.jpg"
+      "sourceUrl": "https://github.com/mattpocock/skills",
+      "siteName": "mattpocock/skills",
+      "logo": "/catalog/01471edb44d9e369bd970c3b.png"
     },
     "engineering-ops/verification-before-completion": {
       "sourceUrl": "https://github.com/obra/superpowers",
       "siteName": "obra/superpowers",
-      "logo": "/catalog/5588d99915101b3b5b6cfb7f.jpg",
-      "banner": "/catalog/94c1c941ab7b7ae6b26e2d81.png"
+      "logo": "/catalog/5588d99915101b3b5b6cfb7f.jpg"
     },
     "engineering-ops/anthropic-code-review": {
       "sourceUrl": "https://github.com/asgeirtj/system_prompts_leaks",
       "siteName": "asgeirtj/system_prompts_leaks",
-      "banner": "/catalog/ee58534d91b9f2b6d32ff40f.png",
       "logo": "/catalog/1f4a3e054a212521c9512a02.jpg"
     },
     "engineering-ops/anthropic-debug": {
       "sourceUrl": "https://github.com/asgeirtj/system_prompts_leaks",
       "siteName": "asgeirtj/system_prompts_leaks",
-      "banner": "/catalog/ee58534d91b9f2b6d32ff40f.png",
       "logo": "/catalog/1f4a3e054a212521c9512a02.jpg"
     },
     "engineering-ops/anthropic-simplify": {
       "sourceUrl": "https://github.com/asgeirtj/system_prompts_leaks",
       "siteName": "asgeirtj/system_prompts_leaks",
-      "banner": "/catalog/ee58534d91b9f2b6d32ff40f.png",
       "logo": "/catalog/1f4a3e054a212521c9512a02.jpg"
     },
     "engineering-ops/anthropic-verify": {
       "sourceUrl": "https://github.com/asgeirtj/system_prompts_leaks",
       "siteName": "asgeirtj/system_prompts_leaks",
-      "banner": "/catalog/ee58534d91b9f2b6d32ff40f.png",
       "logo": "/catalog/1f4a3e054a212521c9512a02.jpg"
     },
     "engineering-ops/debugging-and-error-recovery": {
       "sourceUrl": "https://github.com/addyosmani/agent-skills",
       "siteName": "addyosmani/agent-skills",
-      "logo": "/catalog/c4d2013c8d6c30787941f540.jpg",
-      "banner": "/catalog/9cdad9d4e2c3f39b2dfc526f.png"
+      "logo": "/catalog/c4d2013c8d6c30787941f540.jpg"
     },
     "engineering-ops/deprecation-and-migration": {
       "sourceUrl": "https://github.com/addyosmani/agent-skills",
       "siteName": "addyosmani/agent-skills",
-      "logo": "/catalog/c4d2013c8d6c30787941f540.jpg",
-      "banner": "/catalog/9cdad9d4e2c3f39b2dfc526f.png"
+      "logo": "/catalog/c4d2013c8d6c30787941f540.jpg"
     },
     "engineering-ops/diagnosing-bugs": {
       "sourceUrl": "https://github.com/mattpocock/skills",
       "siteName": "mattpocock/skills",
-      "logo": "/catalog/01471edb44d9e369bd970c3b.png",
-      "banner": "/catalog/fc006db102242f0c0156a3e8.png"
+      "logo": "/catalog/01471edb44d9e369bd970c3b.png"
     },
     "engineering-ops/doubt-driven-development": {
       "sourceUrl": "https://github.com/addyosmani/agent-skills",
       "siteName": "addyosmani/agent-skills",
-      "logo": "/catalog/c4d2013c8d6c30787941f540.jpg",
-      "banner": "/catalog/9cdad9d4e2c3f39b2dfc526f.png"
+      "logo": "/catalog/c4d2013c8d6c30787941f540.jpg"
     },
     "engineering-ops/durable-test-collateral": {
       "sourceUrl": "https://github.com/asgeirtj/system_prompts_leaks",
       "siteName": "asgeirtj/system_prompts_leaks",
-      "banner": "/catalog/ee58534d91b9f2b6d32ff40f.png",
       "logo": "/catalog/1f4a3e054a212521c9512a02.jpg"
     },
     "engineering-ops/finishing-a-development-branch": {
       "sourceUrl": "https://github.com/obra/superpowers",
       "siteName": "obra/superpowers",
-      "logo": "/catalog/5588d99915101b3b5b6cfb7f.jpg",
-      "banner": "/catalog/94c1c941ab7b7ae6b26e2d81.png"
+      "logo": "/catalog/5588d99915101b3b5b6cfb7f.jpg"
     },
     "engineering-ops/git-guardrails": {
       "sourceUrl": "https://github.com/mattpocock/skills",
       "siteName": "mattpocock/skills",
-      "logo": "/catalog/01471edb44d9e369bd970c3b.png",
-      "banner": "/catalog/fc006db102242f0c0156a3e8.png"
+      "logo": "/catalog/01471edb44d9e369bd970c3b.png"
     },
     "engineering-ops/git-workflow-and-versioning": {
       "sourceUrl": "https://github.com/addyosmani/agent-skills",
       "siteName": "addyosmani/agent-skills",
-      "logo": "/catalog/c4d2013c8d6c30787941f540.jpg",
-      "banner": "/catalog/9cdad9d4e2c3f39b2dfc526f.png"
+      "logo": "/catalog/c4d2013c8d6c30787941f540.jpg"
     },
     "engineering-ops/implement": {
       "sourceUrl": "https://github.com/mattpocock/skills",
       "siteName": "mattpocock/skills",
-      "logo": "/catalog/01471edb44d9e369bd970c3b.png",
-      "banner": "/catalog/fc006db102242f0c0156a3e8.png"
+      "logo": "/catalog/01471edb44d9e369bd970c3b.png"
     },
     "engineering-ops/implement-spec": {
       "sourceUrl": "https://github.com/mattpocock/skills",
       "siteName": "mattpocock/skills",
-      "logo": "/catalog/01471edb44d9e369bd970c3b.png",
-      "banner": "/catalog/fc006db102242f0c0156a3e8.png"
+      "logo": "/catalog/01471edb44d9e369bd970c3b.png"
     },
     "engineering-ops/incremental-implementation": {
       "sourceUrl": "https://github.com/addyosmani/agent-skills",
       "siteName": "addyosmani/agent-skills",
-      "logo": "/catalog/c4d2013c8d6c30787941f540.jpg",
-      "banner": "/catalog/9cdad9d4e2c3f39b2dfc526f.png"
+      "logo": "/catalog/c4d2013c8d6c30787941f540.jpg"
     },
     "engineering-ops/memory-leak-debugging": {
       "sourceUrl": "https://github.com/asgeirtj/system_prompts_leaks",
       "siteName": "asgeirtj/system_prompts_leaks",
-      "banner": "/catalog/ee58534d91b9f2b6d32ff40f.png",
       "logo": "/catalog/1f4a3e054a212521c9512a02.jpg"
     },
     "engineering-ops/observability-and-instrumentation": {
       "sourceUrl": "https://github.com/addyosmani/agent-skills",
       "siteName": "addyosmani/agent-skills",
-      "logo": "/catalog/c4d2013c8d6c30787941f540.jpg",
-      "banner": "/catalog/9cdad9d4e2c3f39b2dfc526f.png"
+      "logo": "/catalog/c4d2013c8d6c30787941f540.jpg"
     },
     "engineering-ops/performance-optimization": {
       "sourceUrl": "https://github.com/addyosmani/agent-skills",
       "siteName": "addyosmani/agent-skills",
-      "logo": "/catalog/c4d2013c8d6c30787941f540.jpg",
-      "banner": "/catalog/9cdad9d4e2c3f39b2dfc526f.png"
+      "logo": "/catalog/c4d2013c8d6c30787941f540.jpg"
     },
     "engineering-ops/pr": {
       "sourceUrl": "https://github.com/mattpocock/skills",
       "siteName": "mattpocock/skills",
-      "logo": "/catalog/01471edb44d9e369bd970c3b.png",
-      "banner": "/catalog/fc006db102242f0c0156a3e8.png"
+      "logo": "/catalog/01471edb44d9e369bd970c3b.png"
     },
     "engineering-ops/receiving-code-review": {
       "sourceUrl": "https://github.com/obra/superpowers",
       "siteName": "obra/superpowers",
-      "logo": "/catalog/5588d99915101b3b5b6cfb7f.jpg",
-      "banner": "/catalog/94c1c941ab7b7ae6b26e2d81.png"
+      "logo": "/catalog/5588d99915101b3b5b6cfb7f.jpg"
     },
     "engineering-ops/requesting-code-review": {
       "sourceUrl": "https://github.com/obra/superpowers",
       "siteName": "obra/superpowers",
-      "logo": "/catalog/5588d99915101b3b5b6cfb7f.jpg",
-      "banner": "/catalog/94c1c941ab7b7ae6b26e2d81.png"
+      "logo": "/catalog/5588d99915101b3b5b6cfb7f.jpg"
     },
-    "engineering-ops/review": {
-      "sourceUrl": "https://github.com/abrar225/SkillKit",
-      "siteName": "abrar225/SkillKit",
-      "logo": "/catalog/848af50f065ee96f395a2c76.jpg"
-    },
+    "engineering-ops/review": {},
     "engineering-ops/review-agent": {
       "sourceUrl": "https://github.com/asgeirtj/system_prompts_leaks",
       "siteName": "asgeirtj/system_prompts_leaks",
-      "banner": "/catalog/ee58534d91b9f2b6d32ff40f.png",
       "logo": "/catalog/1f4a3e054a212521c9512a02.jpg"
     },
-    "engineering-ops/review-bugbot": {
-      "sourceUrl": "https://github.com/abrar225/SkillKit",
-      "siteName": "abrar225/SkillKit",
-      "logo": "/catalog/848af50f065ee96f395a2c76.jpg"
-    },
+    "engineering-ops/review-bugbot": {},
     "engineering-ops/setup-pre-commit": {
       "sourceUrl": "https://github.com/mattpocock/skills",
       "siteName": "mattpocock/skills",
-      "logo": "/catalog/01471edb44d9e369bd970c3b.png",
-      "banner": "/catalog/fc006db102242f0c0156a3e8.png"
+      "logo": "/catalog/01471edb44d9e369bd970c3b.png"
     },
     "engineering-ops/shipping-and-launch": {
       "sourceUrl": "https://github.com/addyosmani/agent-skills",
       "siteName": "addyosmani/agent-skills",
-      "logo": "/catalog/c4d2013c8d6c30787941f540.jpg",
-      "banner": "/catalog/9cdad9d4e2c3f39b2dfc526f.png"
+      "logo": "/catalog/c4d2013c8d6c30787941f540.jpg"
     },
     "engineering-ops/source-driven-development": {
       "sourceUrl": "https://github.com/addyosmani/agent-skills",
       "siteName": "addyosmani/agent-skills",
-      "logo": "/catalog/c4d2013c8d6c30787941f540.jpg",
-      "banner": "/catalog/9cdad9d4e2c3f39b2dfc526f.png"
+      "logo": "/catalog/c4d2013c8d6c30787941f540.jpg"
     },
     "engineering-ops/test-driven-development": {
       "sourceUrl": "https://github.com/obra/superpowers",
       "siteName": "obra/superpowers",
-      "logo": "/catalog/5588d99915101b3b5b6cfb7f.jpg",
-      "banner": "/catalog/94c1c941ab7b7ae6b26e2d81.png"
+      "logo": "/catalog/5588d99915101b3b5b6cfb7f.jpg"
     },
     "engineering-ops/using-git-worktrees": {
       "sourceUrl": "https://github.com/obra/superpowers",
       "siteName": "obra/superpowers",
-      "logo": "/catalog/5588d99915101b3b5b6cfb7f.jpg",
-      "banner": "/catalog/94c1c941ab7b7ae6b26e2d81.png"
+      "logo": "/catalog/5588d99915101b3b5b6cfb7f.jpg"
     },
     "ui-ux/astryx": {
       "sourceUrl": "https://github.com/meta/astryx",
       "siteName": "meta/astryx",
-      "logo": "/catalog/3da43d5c951f3e9e4d0a77ad.png",
-      "banner": "/catalog/e0dd5b829ba0c94d7020b348.png"
+      "logo": "/catalog/3da43d5c951f3e9e4d0a77ad.png"
     },
     "ui-ux/baseline-ui": {
       "sourceUrl": "https://github.com/ibelick/ui-skills",
@@ -463,18 +365,12 @@
     "ui-ux/emil-design-eng": {
       "sourceUrl": "https://github.com/emilkowalski/skills",
       "siteName": "emilkowalski/skills",
-      "logo": "/catalog/f27f8aa4c9691bc47c5c8994.jpg",
-      "banner": "/catalog/cb90930f6ac3b7734577f4d9.png"
+      "logo": "/catalog/f27f8aa4c9691bc47c5c8994.jpg"
     },
-    "ui-ux/framer-motion-animator": {
-      "sourceUrl": "https://github.com/abrar225/SkillKit",
-      "siteName": "abrar225/SkillKit",
-      "logo": "/catalog/848af50f065ee96f395a2c76.jpg"
-    },
+    "ui-ux/framer-motion-animator": {},
     "ui-ux/impeccable": {
       "sourceUrl": "https://github.com/pbakaus/impeccable",
       "siteName": "pbakaus/impeccable",
-      "banner": "/catalog/9e2bc46d957e8611d10a3fee.png",
       "logo": "/catalog/066cede38aeb2c9458c4f8be.jpg"
     },
     "ui-ux/improve-ui": {
@@ -482,15 +378,10 @@
       "siteName": "ibelick/ui-skills",
       "logo": "/catalog/f2d86b84280a05a0a1535aed.jpg"
     },
-    "ui-ux/refactoring-ui": {
-      "sourceUrl": "https://github.com/abrar225/SkillKit",
-      "siteName": "abrar225/SkillKit",
-      "logo": "/catalog/848af50f065ee96f395a2c76.jpg"
-    },
+    "ui-ux/refactoring-ui": {},
     "ui-ux/taste-skill": {
       "sourceUrl": "https://github.com/leonxlnx/taste-skill",
       "siteName": "leonxlnx/taste-skill",
-      "banner": "/catalog/ca3e60da0089c8f33ba69774.jpg",
       "logo": "/catalog/67ca21d031a585ec0d9b5eb9.jpg"
     },
     "ui-ux/ui-skills-root": {
@@ -501,44 +392,37 @@
     "ui-ux/ui-ux-pro-max": {
       "sourceUrl": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
       "siteName": "nextlevelbuilder/ui-ux-pro-max-skill",
-      "banner": "/catalog/8c50e041820efed6e50a0b5b.png",
       "logo": "/catalog/b70ecb944cfd2330d2108149.png"
     },
     "ui-ux/animate": {
       "sourceUrl": "https://github.com/emilkowalski/skills",
       "siteName": "emilkowalski/skills",
-      "logo": "/catalog/f27f8aa4c9691bc47c5c8994.jpg",
-      "banner": "/catalog/cb90930f6ac3b7734577f4d9.png"
+      "logo": "/catalog/f27f8aa4c9691bc47c5c8994.jpg"
     },
     "ui-ux/animation-vocabulary": {
       "sourceUrl": "https://github.com/emilkowalski/skills",
       "siteName": "emilkowalski/skills",
-      "logo": "/catalog/f27f8aa4c9691bc47c5c8994.jpg",
-      "banner": "/catalog/cb90930f6ac3b7734577f4d9.png"
+      "logo": "/catalog/f27f8aa4c9691bc47c5c8994.jpg"
     },
     "ui-ux/anthropic-design": {
       "sourceUrl": "https://github.com/asgeirtj/system_prompts_leaks",
       "siteName": "asgeirtj/system_prompts_leaks",
-      "banner": "/catalog/ee58534d91b9f2b6d32ff40f.png",
       "logo": "/catalog/1f4a3e054a212521c9512a02.jpg"
     },
     "ui-ux/apple-design": {
       "sourceUrl": "https://github.com/emilkowalski/skills",
       "siteName": "emilkowalski/skills",
-      "logo": "/catalog/f27f8aa4c9691bc47c5c8994.jpg",
-      "banner": "/catalog/cb90930f6ac3b7734577f4d9.png"
+      "logo": "/catalog/f27f8aa4c9691bc47c5c8994.jpg"
     },
     "ui-ux/brand-guidelines": {
       "sourceUrl": "https://github.com/anthropics/skills",
       "siteName": "anthropics/skills",
-      "logo": "/catalog/61b8055b0a4cab382869b051.png",
-      "banner": "/catalog/12fa5d705027196ad3a520da.png"
+      "logo": "/catalog/61b8055b0a4cab382869b051.png"
     },
     "ui-ux/canvas-design": {
       "sourceUrl": "https://github.com/anthropics/skills",
       "siteName": "anthropics/skills",
-      "logo": "/catalog/61b8055b0a4cab382869b051.png",
-      "banner": "/catalog/12fa5d705027196ad3a520da.png"
+      "logo": "/catalog/61b8055b0a4cab382869b051.png"
     },
     "ui-ux/component-canvas": {
       "sourceUrl": "https://github.com/ibelick/ui-skills",
@@ -558,8 +442,7 @@
     "ui-ux/find-animation-opportunities": {
       "sourceUrl": "https://github.com/emilkowalski/skills",
       "siteName": "emilkowalski/skills",
-      "logo": "/catalog/f27f8aa4c9691bc47c5c8994.jpg",
-      "banner": "/catalog/cb90930f6ac3b7734577f4d9.png"
+      "logo": "/catalog/f27f8aa4c9691bc47c5c8994.jpg"
     },
     "ui-ux/fixing-accessibility": {
       "sourceUrl": "https://github.com/ibelick/ui-skills",
@@ -571,103 +454,75 @@
       "siteName": "ibelick/ui-skills",
       "logo": "/catalog/f2d86b84280a05a0a1535aed.jpg"
     },
-    "ui-ux/framer-ui-skills": {
-      "sourceUrl": "https://github.com/abrar225/SkillKit",
-      "siteName": "abrar225/SkillKit",
-      "logo": "/catalog/848af50f065ee96f395a2c76.jpg"
-    },
+    "ui-ux/framer-ui-skills": {},
     "ui-ux/gestures": {
       "sourceUrl": "https://github.com/emilkowalski/skills",
       "siteName": "emilkowalski/skills",
-      "logo": "/catalog/f27f8aa4c9691bc47c5c8994.jpg",
-      "banner": "/catalog/cb90930f6ac3b7734577f4d9.png"
+      "logo": "/catalog/f27f8aa4c9691bc47c5c8994.jpg"
     },
     "ui-ux/hi-fi-design": {
       "sourceUrl": "https://github.com/asgeirtj/system_prompts_leaks",
       "siteName": "asgeirtj/system_prompts_leaks",
-      "banner": "/catalog/ee58534d91b9f2b6d32ff40f.png",
       "logo": "/catalog/1f4a3e054a212521c9512a02.jpg"
     },
     "ui-ux/improve-animations": {
       "sourceUrl": "https://github.com/emilkowalski/skills",
       "siteName": "emilkowalski/skills",
-      "logo": "/catalog/f27f8aa4c9691bc47c5c8994.jpg",
-      "banner": "/catalog/cb90930f6ac3b7734577f4d9.png"
+      "logo": "/catalog/f27f8aa4c9691bc47c5c8994.jpg"
     },
-    "ui-ux/linear-ui-skills": {
-      "sourceUrl": "https://github.com/abrar225/SkillKit",
-      "siteName": "abrar225/SkillKit",
-      "logo": "/catalog/848af50f065ee96f395a2c76.jpg"
-    },
+    "ui-ux/linear-ui-skills": {},
     "ui-ux/pick-ui-library": {
       "sourceUrl": "https://github.com/emilkowalski/skills",
       "siteName": "emilkowalski/skills",
-      "logo": "/catalog/f27f8aa4c9691bc47c5c8994.jpg",
-      "banner": "/catalog/cb90930f6ac3b7734577f4d9.png"
+      "logo": "/catalog/f27f8aa4c9691bc47c5c8994.jpg"
     },
     "ui-ux/review-animations": {
       "sourceUrl": "https://github.com/emilkowalski/skills",
       "siteName": "emilkowalski/skills",
-      "logo": "/catalog/f27f8aa4c9691bc47c5c8994.jpg",
-      "banner": "/catalog/cb90930f6ac3b7734577f4d9.png"
+      "logo": "/catalog/f27f8aa4c9691bc47c5c8994.jpg"
     },
     "ui-ux/theme-factory": {
       "sourceUrl": "https://github.com/anthropics/skills",
       "siteName": "anthropics/skills",
-      "logo": "/catalog/61b8055b0a4cab382869b051.png",
-      "banner": "/catalog/12fa5d705027196ad3a520da.png"
+      "logo": "/catalog/61b8055b0a4cab382869b051.png"
     },
     "ui-ux/wireframe": {
       "sourceUrl": "https://github.com/asgeirtj/system_prompts_leaks",
       "siteName": "asgeirtj/system_prompts_leaks",
-      "banner": "/catalog/ee58534d91b9f2b6d32ff40f.png",
       "logo": "/catalog/1f4a3e054a212521c9512a02.jpg"
     },
     "frontend/composition-patterns": {
       "sourceUrl": "https://github.com/vercel-labs/agent-skills",
       "siteName": "vercel-labs/agent-skills",
-      "logo": "/catalog/6279e457fcf3188cf630c148.png",
-      "banner": "/catalog/d9da6a53487dca537726c421.png"
+      "logo": "/catalog/6279e457fcf3188cf630c148.png"
     },
     "frontend/dataviz": {
       "sourceUrl": "https://github.com/asgeirtj/system_prompts_leaks",
       "siteName": "asgeirtj/system_prompts_leaks",
-      "banner": "/catalog/ee58534d91b9f2b6d32ff40f.png",
       "logo": "/catalog/1f4a3e054a212521c9512a02.jpg"
     },
     "frontend/frontend-design": {
       "sourceUrl": "https://github.com/anthropics/skills",
       "siteName": "anthropics/skills",
-      "logo": "/catalog/61b8055b0a4cab382869b051.png",
-      "banner": "/catalog/12fa5d705027196ad3a520da.png"
+      "logo": "/catalog/61b8055b0a4cab382869b051.png"
     },
-    "frontend/threejs-fundamentals": {
-      "sourceUrl": "https://github.com/abrar225/SkillKit",
-      "siteName": "abrar225/SkillKit",
-      "logo": "/catalog/848af50f065ee96f395a2c76.jpg"
-    },
+    "frontend/threejs-fundamentals": {},
     "frontend/vercel-react-best-practices": {
-      "sourceUrl": "https://github.com/abrar225/SkillKit",
-      "siteName": "abrar225/SkillKit",
-      "logo": "/catalog/848af50f065ee96f395a2c76.jpg"
+      "sourceUrl": "https://github.com/vercel-labs/agent-skills",
+      "siteName": "vercel-labs/agent-skills",
+      "logo": "/catalog/6279e457fcf3188cf630c148.png"
     },
     "frontend/web-design-guidelines": {
       "sourceUrl": "https://github.com/vercel-labs/agent-skills",
       "siteName": "vercel-labs/agent-skills",
-      "logo": "/catalog/6279e457fcf3188cf630c148.png",
-      "banner": "/catalog/d9da6a53487dca537726c421.png"
+      "logo": "/catalog/6279e457fcf3188cf630c148.png"
     },
     "frontend/debug-optimize-lcp": {
       "sourceUrl": "https://github.com/asgeirtj/system_prompts_leaks",
       "siteName": "asgeirtj/system_prompts_leaks",
-      "banner": "/catalog/ee58534d91b9f2b6d32ff40f.png",
       "logo": "/catalog/1f4a3e054a212521c9512a02.jpg"
     },
-    "frontend/deploy-with-vercel": {
-      "sourceUrl": "https://github.com/abrar225/SkillKit",
-      "siteName": "abrar225/SkillKit",
-      "logo": "/catalog/848af50f065ee96f395a2c76.jpg"
-    },
+    "frontend/deploy-with-vercel": {},
     "frontend/fixing-metadata": {
       "sourceUrl": "https://github.com/ibelick/ui-skills",
       "siteName": "ibelick/ui-skills",
@@ -676,153 +531,118 @@
     "frontend/frontend-ui-engineering": {
       "sourceUrl": "https://github.com/addyosmani/agent-skills",
       "siteName": "addyosmani/agent-skills",
-      "logo": "/catalog/c4d2013c8d6c30787941f540.jpg",
-      "banner": "/catalog/9cdad9d4e2c3f39b2dfc526f.png"
+      "logo": "/catalog/c4d2013c8d6c30787941f540.jpg"
     },
     "frontend/generative-ui": {
       "sourceUrl": "https://github.com/asgeirtj/system_prompts_leaks",
       "siteName": "asgeirtj/system_prompts_leaks",
-      "banner": "/catalog/ee58534d91b9f2b6d32ff40f.png",
       "logo": "/catalog/1f4a3e054a212521c9512a02.jpg"
     },
     "frontend/react-view-transitions": {
       "sourceUrl": "https://github.com/vercel-labs/agent-skills",
       "siteName": "vercel-labs/agent-skills",
-      "logo": "/catalog/6279e457fcf3188cf630c148.png",
-      "banner": "/catalog/d9da6a53487dca537726c421.png"
+      "logo": "/catalog/6279e457fcf3188cf630c148.png"
     },
-    "frontend/threejs-interaction": {
-      "sourceUrl": "https://github.com/abrar225/SkillKit",
-      "siteName": "abrar225/SkillKit",
-      "logo": "/catalog/848af50f065ee96f395a2c76.jpg"
-    },
+    "frontend/threejs-interaction": {},
     "frontend/vercel-optimize": {
       "sourceUrl": "https://github.com/vercel-labs/agent-skills",
       "siteName": "vercel-labs/agent-skills",
-      "logo": "/catalog/6279e457fcf3188cf630c148.png",
-      "banner": "/catalog/d9da6a53487dca537726c421.png"
+      "logo": "/catalog/6279e457fcf3188cf630c148.png"
     },
     "frontend/web-artifacts-builder": {
       "sourceUrl": "https://github.com/anthropics/skills",
       "siteName": "anthropics/skills",
-      "logo": "/catalog/61b8055b0a4cab382869b051.png",
-      "banner": "/catalog/12fa5d705027196ad3a520da.png"
+      "logo": "/catalog/61b8055b0a4cab382869b051.png"
     },
     "mobile/flutter-architecture": {
-      "sourceUrl": "https://github.com/abrar225/SkillKit",
-      "siteName": "abrar225/SkillKit",
-      "logo": "/catalog/848af50f065ee96f395a2c76.jpg"
+      "sourceUrl": "https://github.com/flutter/agent-plugins",
+      "siteName": "flutter/agent-plugins"
     },
     "mobile/react-native-skills": {
       "sourceUrl": "https://github.com/vercel-labs/agent-skills",
       "siteName": "vercel-labs/agent-skills",
-      "logo": "/catalog/6279e457fcf3188cf630c148.png",
-      "banner": "/catalog/d9da6a53487dca537726c421.png"
+      "logo": "/catalog/6279e457fcf3188cf630c148.png"
     },
     "mobile/animate-expo": {
       "sourceUrl": "https://github.com/emilkowalski/skills",
       "siteName": "emilkowalski/skills",
-      "logo": "/catalog/f27f8aa4c9691bc47c5c8994.jpg",
-      "banner": "/catalog/cb90930f6ac3b7734577f4d9.png"
+      "logo": "/catalog/f27f8aa4c9691bc47c5c8994.jpg"
     },
     "mobile/mobile-native": {
       "sourceUrl": "https://github.com/emilkowalski/skills",
       "siteName": "emilkowalski/skills",
-      "logo": "/catalog/f27f8aa4c9691bc47c5c8994.jpg",
-      "banner": "/catalog/cb90930f6ac3b7734577f4d9.png"
+      "logo": "/catalog/f27f8aa4c9691bc47c5c8994.jpg"
     },
     "mobile/write-swift": {
       "sourceUrl": "https://github.com/emilkowalski/skills",
       "siteName": "emilkowalski/skills",
-      "logo": "/catalog/f27f8aa4c9691bc47c5c8994.jpg",
-      "banner": "/catalog/cb90930f6ac3b7734577f4d9.png"
+      "logo": "/catalog/f27f8aa4c9691bc47c5c8994.jpg"
     },
     "backend-api/mcp-builder": {
       "sourceUrl": "https://github.com/anthropics/skills",
       "siteName": "anthropics/skills",
-      "logo": "/catalog/61b8055b0a4cab382869b051.png",
-      "banner": "/catalog/12fa5d705027196ad3a520da.png"
+      "logo": "/catalog/61b8055b0a4cab382869b051.png"
     },
     "backend-api/prisma-orm-setup": {
       "sourceUrl": "https://github.com/prisma/skills",
       "siteName": "prisma/skills",
-      "logo": "/catalog/256408aa17e3a236e258f8ad.png",
-      "banner": "/catalog/b5f536e6f983ff1f1396fa1c.png"
+      "logo": "/catalog/256408aa17e3a236e258f8ad.png"
     },
     "backend-api/supabase-postgres-best-practices": {
       "sourceUrl": "https://github.com/supabase/agent-skills",
       "siteName": "supabase/agent-skills",
-      "logo": "/catalog/41e888f7168c7062fa73613e.png",
-      "banner": "/catalog/322c271d810b54f6c85d4def.png"
+      "logo": "/catalog/41e888f7168c7062fa73613e.png"
     },
     "backend-api/dbt-analytics-engineering": {
       "sourceUrl": "https://github.com/dbt-labs/dbt-agent-skills",
       "siteName": "dbt-labs/dbt-agent-skills",
-      "logo": "/catalog/8c782c998a407abc3e894ec0.png",
-      "banner": "/catalog/96ac101484a9a49221540631.png"
+      "logo": "/catalog/8c782c998a407abc3e894ec0.png"
     },
     "backend-api/dbt-job-troubleshooting": {
       "sourceUrl": "https://github.com/dbt-labs/dbt-agent-skills",
       "siteName": "dbt-labs/dbt-agent-skills",
-      "logo": "/catalog/8c782c998a407abc3e894ec0.png",
-      "banner": "/catalog/96ac101484a9a49221540631.png"
+      "logo": "/catalog/8c782c998a407abc3e894ec0.png"
     },
     "backend-api/dbt-unit-testing": {
       "sourceUrl": "https://github.com/dbt-labs/dbt-agent-skills",
       "siteName": "dbt-labs/dbt-agent-skills",
-      "logo": "/catalog/8c782c998a407abc3e894ec0.png",
-      "banner": "/catalog/96ac101484a9a49221540631.png"
+      "logo": "/catalog/8c782c998a407abc3e894ec0.png"
     },
     "backend-api/neon": {
       "sourceUrl": "https://github.com/neondatabase/agent-skills",
       "siteName": "neondatabase/agent-skills",
-      "banner": "/catalog/4a4ff5417986c165fd4c04ba.png",
       "logo": "/catalog/2dafd18867841a2d5405b361.png"
     },
     "backend-api/neon-auth": {
       "sourceUrl": "https://github.com/neondatabase/agent-skills",
       "siteName": "neondatabase/agent-skills",
-      "banner": "/catalog/4a4ff5417986c165fd4c04ba.png",
       "logo": "/catalog/2dafd18867841a2d5405b361.png"
     },
     "backend-api/neon-postgres": {
       "sourceUrl": "https://github.com/neondatabase/agent-skills",
       "siteName": "neondatabase/agent-skills",
-      "banner": "/catalog/4a4ff5417986c165fd4c04ba.png",
       "logo": "/catalog/2dafd18867841a2d5405b361.png"
     },
     "backend-api/prisma-client-api": {
       "sourceUrl": "https://github.com/prisma/skills",
       "siteName": "prisma/skills",
-      "logo": "/catalog/256408aa17e3a236e258f8ad.png",
-      "banner": "/catalog/b5f536e6f983ff1f1396fa1c.png"
+      "logo": "/catalog/256408aa17e3a236e258f8ad.png"
     },
     "backend-api/supabase": {
       "sourceUrl": "https://github.com/supabase/agent-skills",
       "siteName": "supabase/agent-skills",
-      "logo": "/catalog/41e888f7168c7062fa73613e.png",
-      "banner": "/catalog/322c271d810b54f6c85d4def.png"
+      "logo": "/catalog/41e888f7168c7062fa73613e.png"
     },
-    "security-bug-bounty/reverse-engineer-anything": {
-      "sourceUrl": "https://github.com/abrar225/SkillKit",
-      "siteName": "abrar225/SkillKit",
-      "logo": "/catalog/848af50f065ee96f395a2c76.jpg"
-    },
-    "security-bug-bounty/review-security": {
-      "sourceUrl": "https://github.com/abrar225/SkillKit",
-      "siteName": "abrar225/SkillKit",
-      "logo": "/catalog/848af50f065ee96f395a2c76.jpg"
-    },
+    "security-bug-bounty/reverse-engineer-anything": {},
+    "security-bug-bounty/review-security": {},
     "security-bug-bounty/security-and-hardening": {
       "sourceUrl": "https://github.com/addyosmani/agent-skills",
       "siteName": "addyosmani/agent-skills",
-      "logo": "/catalog/c4d2013c8d6c30787941f540.jpg",
-      "banner": "/catalog/9cdad9d4e2c3f39b2dfc526f.png"
+      "logo": "/catalog/c4d2013c8d6c30787941f540.jpg"
     },
     "security-bug-bounty/anthropic-security-review": {
       "sourceUrl": "https://github.com/asgeirtj/system_prompts_leaks",
       "siteName": "asgeirtj/system_prompts_leaks",
-      "banner": "/catalog/ee58534d91b9f2b6d32ff40f.png",
       "logo": "/catalog/1f4a3e054a212521c9512a02.jpg"
     },
     "automations/agent-reach": {
@@ -833,255 +653,118 @@
     "automations/browser-testing-with-devtools": {
       "sourceUrl": "https://github.com/addyosmani/agent-skills",
       "siteName": "addyosmani/agent-skills",
-      "logo": "/catalog/c4d2013c8d6c30787941f540.jpg",
-      "banner": "/catalog/9cdad9d4e2c3f39b2dfc526f.png"
+      "logo": "/catalog/c4d2013c8d6c30787941f540.jpg"
     },
     "automations/chrome-devtools": {
       "sourceUrl": "https://github.com/asgeirtj/system_prompts_leaks",
       "siteName": "asgeirtj/system_prompts_leaks",
-      "banner": "/catalog/ee58534d91b9f2b6d32ff40f.png",
       "logo": "/catalog/1f4a3e054a212521c9512a02.jpg"
     },
     "automations/ego-browser": {
-      "sourceUrl": "https://github.com/abrar225/SkillKit",
-      "siteName": "abrar225/SkillKit",
-      "logo": "/catalog/848af50f065ee96f395a2c76.jpg"
+      "sourceUrl": "https://github.com/citrolabs/ego-lite",
+      "siteName": "citrolabs/ego-lite"
     },
     "automations/webapp-testing": {
       "sourceUrl": "https://github.com/anthropics/skills",
       "siteName": "anthropics/skills",
-      "logo": "/catalog/61b8055b0a4cab382869b051.png",
-      "banner": "/catalog/12fa5d705027196ad3a520da.png"
+      "logo": "/catalog/61b8055b0a4cab382869b051.png"
     },
     "automations/a11y-debugging": {
       "sourceUrl": "https://github.com/asgeirtj/system_prompts_leaks",
       "siteName": "asgeirtj/system_prompts_leaks",
-      "banner": "/catalog/ee58534d91b9f2b6d32ff40f.png",
       "logo": "/catalog/1f4a3e054a212521c9512a02.jpg"
     },
-    "scraping-leads/ai-seo": {
-      "sourceUrl": "https://github.com/abrar225/SkillKit",
-      "siteName": "abrar225/SkillKit",
-      "logo": "/catalog/848af50f065ee96f395a2c76.jpg"
-    },
-    "scraping-leads/cold-email": {
-      "sourceUrl": "https://github.com/abrar225/SkillKit",
-      "siteName": "abrar225/SkillKit",
-      "logo": "/catalog/848af50f065ee96f395a2c76.jpg"
-    },
-    "social-media/human-writer": {
-      "sourceUrl": "https://github.com/abrar225/SkillKit",
-      "siteName": "abrar225/SkillKit",
-      "logo": "/catalog/848af50f065ee96f395a2c76.jpg"
-    },
-    "social-media/instagram-autoposting": {
-      "sourceUrl": "https://github.com/abrar225/SkillKit",
-      "siteName": "abrar225/SkillKit",
-      "logo": "/catalog/848af50f065ee96f395a2c76.jpg"
-    },
-    "social-media/linkedin-autoposting": {
-      "sourceUrl": "https://github.com/abrar225/SkillKit",
-      "siteName": "abrar225/SkillKit",
-      "logo": "/catalog/848af50f065ee96f395a2c76.jpg"
-    },
+    "scraping-leads/ai-seo": {},
+    "scraping-leads/cold-email": {},
+    "social-media/human-writer": {},
+    "social-media/instagram-autoposting": {},
+    "social-media/linkedin-autoposting": {},
     "social-media/writing-guidelines": {
       "sourceUrl": "https://github.com/vercel-labs/agent-skills",
       "siteName": "vercel-labs/agent-skills",
-      "logo": "/catalog/6279e457fcf3188cf630c148.png",
-      "banner": "/catalog/d9da6a53487dca537726c421.png"
+      "logo": "/catalog/6279e457fcf3188cf630c148.png"
     },
     "social-media/anthropic-docs": {
       "sourceUrl": "https://github.com/asgeirtj/system_prompts_leaks",
       "siteName": "asgeirtj/system_prompts_leaks",
-      "banner": "/catalog/ee58534d91b9f2b6d32ff40f.png",
       "logo": "/catalog/1f4a3e054a212521c9512a02.jpg"
     },
     "social-media/internal-comms": {
       "sourceUrl": "https://github.com/anthropics/skills",
       "siteName": "anthropics/skills",
-      "logo": "/catalog/61b8055b0a4cab382869b051.png",
-      "banner": "/catalog/12fa5d705027196ad3a520da.png"
+      "logo": "/catalog/61b8055b0a4cab382869b051.png"
     },
-    "social-media/linkedin-profile-optimizer": {
-      "sourceUrl": "https://github.com/abrar225/SkillKit",
-      "siteName": "abrar225/SkillKit",
-      "logo": "/catalog/848af50f065ee96f395a2c76.jpg"
-    },
+    "social-media/linkedin-profile-optimizer": {},
     "social-media/writing-beats": {
       "sourceUrl": "https://github.com/mattpocock/skills",
       "siteName": "mattpocock/skills",
-      "logo": "/catalog/01471edb44d9e369bd970c3b.png",
-      "banner": "/catalog/fc006db102242f0c0156a3e8.png"
+      "logo": "/catalog/01471edb44d9e369bd970c3b.png"
     },
     "social-media/writing-fragments": {
       "sourceUrl": "https://github.com/mattpocock/skills",
       "siteName": "mattpocock/skills",
-      "logo": "/catalog/01471edb44d9e369bd970c3b.png",
-      "banner": "/catalog/fc006db102242f0c0156a3e8.png"
+      "logo": "/catalog/01471edb44d9e369bd970c3b.png"
     },
     "social-media/writing-shape": {
       "sourceUrl": "https://github.com/mattpocock/skills",
       "siteName": "mattpocock/skills",
-      "logo": "/catalog/01471edb44d9e369bd970c3b.png",
-      "banner": "/catalog/fc006db102242f0c0156a3e8.png"
+      "logo": "/catalog/01471edb44d9e369bd970c3b.png"
     },
-    "social-media/x-autoposting": {
-      "sourceUrl": "https://github.com/abrar225/SkillKit",
-      "siteName": "abrar225/SkillKit",
-      "logo": "/catalog/848af50f065ee96f395a2c76.jpg"
-    },
-    "media/canvas": {
-      "sourceUrl": "https://github.com/abrar225/SkillKit",
-      "siteName": "abrar225/SkillKit",
-      "logo": "/catalog/848af50f065ee96f395a2c76.jpg"
-    },
+    "social-media/x-autoposting": {},
+    "media/canvas": {},
     "media/hyperframes": {
-      "sourceUrl": "https://github.com/abrar225/SkillKit",
-      "siteName": "abrar225/SkillKit",
-      "logo": "/catalog/848af50f065ee96f395a2c76.jpg"
+      "sourceUrl": "https://github.com/heygen-com/hyperframes",
+      "siteName": "heygen-com/hyperframes"
     },
-    "media/media-use": {
-      "sourceUrl": "https://github.com/abrar225/SkillKit",
-      "siteName": "abrar225/SkillKit",
-      "logo": "/catalog/848af50f065ee96f395a2c76.jpg"
-    },
-    "media/motion-reel": {
-      "sourceUrl": "https://github.com/abrar225/SkillKit",
-      "siteName": "abrar225/SkillKit",
-      "logo": "/catalog/848af50f065ee96f395a2c76.jpg"
-    },
+    "media/media-use": {},
+    "media/motion-reel": {},
     "media/algorithmic-art": {
-      "sourceUrl": "https://github.com/abrar225/SkillKit",
-      "siteName": "abrar225/SkillKit",
-      "logo": "/catalog/848af50f065ee96f395a2c76.jpg"
+      "sourceUrl": "https://github.com/anthropics/skills",
+      "siteName": "anthropics/skills",
+      "logo": "/catalog/61b8055b0a4cab382869b051.png"
     },
     "media/hyperframes-cli": {
-      "sourceUrl": "https://github.com/abrar225/SkillKit",
-      "siteName": "abrar225/SkillKit",
-      "logo": "/catalog/848af50f065ee96f395a2c76.jpg"
+      "sourceUrl": "https://github.com/heygen-com/hyperframes",
+      "siteName": "heygen-com/hyperframes"
     },
     "media/hyperframes-registry": {
-      "sourceUrl": "https://github.com/abrar225/SkillKit",
-      "siteName": "abrar225/SkillKit",
-      "logo": "/catalog/848af50f065ee96f395a2c76.jpg"
+      "sourceUrl": "https://github.com/heygen-com/hyperframes",
+      "siteName": "heygen-com/hyperframes"
     },
-    "media/visualize": {
-      "sourceUrl": "https://github.com/abrar225/SkillKit",
-      "siteName": "abrar225/SkillKit",
-      "logo": "/catalog/848af50f065ee96f395a2c76.jpg"
-    },
-    "agent-tooling/create-skill": {
-      "sourceUrl": "https://github.com/abrar225/SkillKit",
-      "siteName": "abrar225/SkillKit",
-      "logo": "/catalog/848af50f065ee96f395a2c76.jpg"
-    },
-    "agent-tooling/loop": {
-      "sourceUrl": "https://github.com/abrar225/SkillKit",
-      "siteName": "abrar225/SkillKit",
-      "logo": "/catalog/848af50f065ee96f395a2c76.jpg"
-    },
-    "agent-tooling/sdk": {
-      "sourceUrl": "https://github.com/abrar225/SkillKit",
-      "siteName": "abrar225/SkillKit",
-      "logo": "/catalog/848af50f065ee96f395a2c76.jpg"
-    },
+    "media/visualize": {},
+    "agent-tooling/create-skill": {},
+    "agent-tooling/loop": {},
+    "agent-tooling/sdk": {},
     "agent-tooling/skill-creator": {
       "sourceUrl": "https://github.com/anthropics/skills",
       "siteName": "anthropics/skills",
-      "logo": "/catalog/61b8055b0a4cab382869b051.png",
-      "banner": "/catalog/12fa5d705027196ad3a520da.png"
+      "logo": "/catalog/61b8055b0a4cab382869b051.png"
     },
-    "agent-tooling/split-to-prs": {
-      "sourceUrl": "https://github.com/abrar225/SkillKit",
-      "siteName": "abrar225/SkillKit",
-      "logo": "/catalog/848af50f065ee96f395a2c76.jpg"
-    },
+    "agent-tooling/split-to-prs": {},
     "agent-tooling/writing-skills": {
       "sourceUrl": "https://github.com/obra/superpowers",
       "siteName": "obra/superpowers",
-      "logo": "/catalog/5588d99915101b3b5b6cfb7f.jpg",
-      "banner": "/catalog/94c1c941ab7b7ae6b26e2d81.png"
+      "logo": "/catalog/5588d99915101b3b5b6cfb7f.jpg"
     },
-    "agent-tooling/automate": {
-      "sourceUrl": "https://github.com/abrar225/SkillKit",
-      "siteName": "abrar225/SkillKit",
-      "logo": "/catalog/848af50f065ee96f395a2c76.jpg"
-    },
-    "agent-tooling/babysit": {
-      "sourceUrl": "https://github.com/abrar225/SkillKit",
-      "siteName": "abrar225/SkillKit",
-      "logo": "/catalog/848af50f065ee96f395a2c76.jpg"
-    },
-    "agent-tooling/create-hook": {
-      "sourceUrl": "https://github.com/abrar225/SkillKit",
-      "siteName": "abrar225/SkillKit",
-      "logo": "/catalog/848af50f065ee96f395a2c76.jpg"
-    },
-    "agent-tooling/create-rule": {
-      "sourceUrl": "https://github.com/abrar225/SkillKit",
-      "siteName": "abrar225/SkillKit",
-      "logo": "/catalog/848af50f065ee96f395a2c76.jpg"
-    },
-    "agent-tooling/create-subagent": {
-      "sourceUrl": "https://github.com/abrar225/SkillKit",
-      "siteName": "abrar225/SkillKit",
-      "logo": "/catalog/848af50f065ee96f395a2c76.jpg"
-    },
-    "agent-tooling/migrate-to-skills": {
-      "sourceUrl": "https://github.com/abrar225/SkillKit",
-      "siteName": "abrar225/SkillKit",
-      "logo": "/catalog/848af50f065ee96f395a2c76.jpg"
-    },
-    "agent-tooling/new-repo": {
-      "sourceUrl": "https://github.com/abrar225/SkillKit",
-      "siteName": "abrar225/SkillKit",
-      "logo": "/catalog/848af50f065ee96f395a2c76.jpg"
-    },
-    "agent-tooling/onboard": {
-      "sourceUrl": "https://github.com/abrar225/SkillKit",
-      "siteName": "abrar225/SkillKit",
-      "logo": "/catalog/848af50f065ee96f395a2c76.jpg"
-    },
-    "agent-tooling/origin": {
-      "sourceUrl": "https://github.com/abrar225/SkillKit",
-      "siteName": "abrar225/SkillKit",
-      "logo": "/catalog/848af50f065ee96f395a2c76.jpg"
-    },
-    "agent-tooling/rename-chat": {
-      "sourceUrl": "https://github.com/abrar225/SkillKit",
-      "siteName": "abrar225/SkillKit",
-      "logo": "/catalog/848af50f065ee96f395a2c76.jpg"
-    },
-    "agent-tooling/share": {
-      "sourceUrl": "https://github.com/abrar225/SkillKit",
-      "siteName": "abrar225/SkillKit",
-      "logo": "/catalog/848af50f065ee96f395a2c76.jpg"
-    },
-    "agent-tooling/shell": {
-      "sourceUrl": "https://github.com/abrar225/SkillKit",
-      "siteName": "abrar225/SkillKit",
-      "logo": "/catalog/848af50f065ee96f395a2c76.jpg"
-    },
-    "agent-tooling/statusline": {
-      "sourceUrl": "https://github.com/abrar225/SkillKit",
-      "siteName": "abrar225/SkillKit",
-      "logo": "/catalog/848af50f065ee96f395a2c76.jpg"
-    },
-    "agent-tooling/update-cli-config": {
-      "sourceUrl": "https://github.com/abrar225/SkillKit",
-      "siteName": "abrar225/SkillKit",
-      "logo": "/catalog/848af50f065ee96f395a2c76.jpg"
-    },
-    "agent-tooling/update-cursor-settings": {
-      "sourceUrl": "https://github.com/abrar225/SkillKit",
-      "siteName": "abrar225/SkillKit",
-      "logo": "/catalog/848af50f065ee96f395a2c76.jpg"
-    },
+    "agent-tooling/automate": {},
+    "agent-tooling/babysit": {},
+    "agent-tooling/create-hook": {},
+    "agent-tooling/create-rule": {},
+    "agent-tooling/create-subagent": {},
+    "agent-tooling/migrate-to-skills": {},
+    "agent-tooling/new-repo": {},
+    "agent-tooling/onboard": {},
+    "agent-tooling/origin": {},
+    "agent-tooling/rename-chat": {},
+    "agent-tooling/share": {},
+    "agent-tooling/shell": {},
+    "agent-tooling/statusline": {},
+    "agent-tooling/update-cli-config": {},
+    "agent-tooling/update-cursor-settings": {},
     "agent-tooling/writing-for-agents": {
       "sourceUrl": "https://github.com/mattpocock/skills",
       "siteName": "mattpocock/skills",
-      "logo": "/catalog/01471edb44d9e369bd970c3b.png",
-      "banner": "/catalog/fc006db102242f0c0156a3e8.png"
+      "logo": "/catalog/01471edb44d9e369bd970c3b.png"
     }
   },
   "resources": {

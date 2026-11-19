@@ -44,7 +44,7 @@ export function buildPresets(serverPath: string): Preset[] {
   const antigravity = JSON.stringify(
     {
       mcpServers: {
-        "vibe-skills": {
+        "skillkit": {
           command: "node",
           args: [serverPath],
           env: {},
@@ -65,7 +65,7 @@ export function buildPresets(serverPath: string): Preset[] {
       steps: [
         "Open Claude Desktop settings and choose Developer.",
         "Edit claude_desktop_config.json.",
-        "Paste the block, restart Claude, then ask it to search the skill catalog.",
+        "Paste the block, restart Claude, then describe a task using the SkillKit project rule.",
       ],
     },
     {
@@ -77,7 +77,7 @@ export function buildPresets(serverPath: string): Preset[] {
       steps: [
         "Create .cursor/mcp.json at the project root.",
         "Paste the block and save.",
-        "Open Cursor settings, enable the vibe-skills server, and start a new agent chat.",
+        "Open Cursor settings, enable the SkillKit server, and start a new agent chat.",
       ],
     },
     {
@@ -88,7 +88,7 @@ export function buildPresets(serverPath: string): Preset[] {
       config: antigravity,
       steps: [
         "Open the Antigravity MCP server settings.",
-        "Add a stdio server named vibe-skills.",
+        "Add a stdio server named skillkit.",
         `Set the command to node and the argument to ${serverPath}.`,
       ],
     },
@@ -96,6 +96,8 @@ export function buildPresets(serverPath: string): Preset[] {
 }
 
 const tools = [
+  ["recommend_workflow", "Stages, skills, and checks from the agent’s structured intent"],
+  ["read_skill_file", "Referenced supporting text files"],
   ["search_skills", "Filter by query, domain, or capability"],
   ["get_skill", "Full SKILL.md plus SOURCE.json provenance"],
   ["list_domains", "Domain summaries and flagship skill ids"],

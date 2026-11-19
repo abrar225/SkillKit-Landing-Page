@@ -13,7 +13,11 @@ type Props = {
   views?: number;
 };
 export function SkillCard({ skill, onOpen, views }: Props) {
-  const source = skill.upstream?.repo ?? "abrar225/SkillKit";
+  const credit = skill.credit;
+  const media = sourceMedia("skills", skill.id);
+  const logo = credit?.repository && media?.sourceUrl === `https://github.com/${credit.repository}`
+    ? media.logo
+    : undefined;
   return (
     <motion.article
       layout="position"
@@ -23,6 +27,7 @@ export function SkillCard({ skill, onOpen, views }: Props) {
       <Link
         href={skillHref(skill)}
         className="catalog-art-link"
+        aria-label={skillTitle(skill.displayName)}
         onClick={() => onOpen?.(skill)}
         data-cursor="Read"
       >
@@ -35,11 +40,12 @@ export function SkillCard({ skill, onOpen, views }: Props) {
       </Link>
       <div className="tile-content">
         <div className="tile-source">
-          <SourceLogo
-            src={sourceMedia("skills", skill.id)?.logo}
-            name={source.split("/")[0]}
-          />
-          <span>{source}</span>
+          {logo && credit && <SourceLogo src={logo} name={credit.label} />}
+          {credit ? (
+            <a href={credit.href} title={credit.label} className="tile-credit" target="_blank" rel="noreferrer">
+              {credit.maintainer ?? credit.label} <ArrowUpRight size={11} aria-hidden="true" />
+            </a>
+          ) : <span className="tile-credit">Original source unverified</span>}
           {skill.featured && (
             <span className="tile-featured" title="Featured in this collection">
               <Star size={11} />

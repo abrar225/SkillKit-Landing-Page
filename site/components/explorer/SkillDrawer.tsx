@@ -16,17 +16,10 @@ import { CopyButton } from "@/components/ui/CopyButton";
 import type { Skill } from "@/lib/registry";
 
 type Provenance = {
-  origin?: string;
   license?: string;
   licenseDetail?: string | null;
   licenseStatus?: string;
-  upstream?: {
-    repo?: string;
-    url?: string;
-    path?: string;
-    commit?: string;
-    ref?: string;
-  } | null;
+
 };
 
 type Detail = {
@@ -131,10 +124,8 @@ export function SkillDrawer({ skill, onClose }: SkillDrawerProps) {
   }, [skill, onClose]);
 
   const provenance = detail?.provenance;
-  const upstream = provenance?.upstream;
-  const sourceHref = upstream?.url
-    ? `${upstream.url}${upstream.path ? `/tree/${upstream.commit ?? "HEAD"}/${upstream.path}` : ""}`
-    : null;
+  const credit = detail?.skill.credit ?? skill?.credit;
+  const sourceHref = credit?.href;
   const command = skill
     ? `node bin/vibe-skills.js export --target claude --ids ${skill.id}`
     : "";
@@ -223,7 +214,7 @@ export function SkillDrawer({ skill, onClose }: SkillDrawerProps) {
                   <div>
                     <dt className="text-bone-faint">Origin</dt>
                     <dd className="mt-0.5 text-white">
-                      {provenance?.origin ?? skill.origin}
+                      {credit?.pinnedCommit ? "Pinned upstream" : credit ? "External source" : "Catalog copy"}
                     </dd>
                   </div>
                   <div>
@@ -243,9 +234,7 @@ export function SkillDrawer({ skill, onClose }: SkillDrawerProps) {
                   <div className="col-span-2">
                     <dt className="text-bone-faint">Source</dt>
                     <dd className="mt-0.5 break-all text-white">
-                      {provenance?.upstream?.repo ??
-                        skill.upstream?.repo ??
-                        "local-original"}
+                      {credit?.label ?? "Original source unverified"}
                     </dd>
                   </div>
                   <div>
@@ -253,13 +242,10 @@ export function SkillDrawer({ skill, onClose }: SkillDrawerProps) {
                     <dd className="mt-0.5 text-white">{skill.files}</dd>
                   </div>
                 </dl>
-                {provenance?.upstream?.commit && (
+                {credit?.pinnedCommit && (
                   <div className="mt-3 flex items-center gap-2 border-t border-white/[0.06] pt-3 font-mono text-[10px] text-bone-faint">
                     <GitCommitHorizontal className="h-3 w-3" />
-                    {provenance.upstream.commit.slice(0, 12)}
-                    {provenance.upstream.ref
-                      ? ` · ${provenance.upstream.ref}`
-                      : ""}
+                    {credit.pinnedCommit.slice(0, 12)}
                   </div>
                 )}
               </section>

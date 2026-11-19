@@ -5,7 +5,7 @@ import manifest from "@/lib/media-manifest.json";
 type Media = {
   logo?: string;
   banner?: string;
-  sourceUrl: string;
+  sourceUrl?: string;
   siteName?: string;
 };
 const media = manifest as {
@@ -50,48 +50,59 @@ export function SourceLogo({
     </span>
   );
 }
+const sharedResourceBanners = new Map<string, number>();
+for (const entry of Object.values(media.resources)) {
+  if (entry.banner) {
+    sharedResourceBanners.set(entry.banner, (sharedResourceBanners.get(entry.banner) ?? 0) + 1);
+  }
+}
+
 export function CatalogArtwork({
   kind,
   id,
   name,
   label,
+  feature = false,
 }: {
   kind: "skills" | "resources";
   id: string;
   name: string;
   label: string;
+  feature?: boolean;
 }) {
-  const entry = sourceMedia(kind, id);
+  const asset = sourceMedia(kind, id);
   const [failed, setFailed] = useState(false);
-  // Conversation screenshots in this collection's OG image are not useful skill identity artwork.
-  const showBanner = !entry?.sourceUrl.includes(
-    "asgeirtj/system_prompts_leaks",
-  );
-  const variant =
-    [...id].reduce((sum, char) => sum + char.charCodeAt(0), 0) % 4;
+  const banner = kind === "resources" && asset?.banner && sharedResourceBanners.get(asset.banner) === 1
+    ? asset.banner
+    : undefined;
+  const hasSourceArtwork = !!banner && !failed;
+  const seed = [...id].reduce((sum, char) => Math.imul(sum, 31) + char.charCodeAt(0) | 0, 0) >>> 0;
   return (
-    <div className={`catalog-artwork artwork-${variant}`}>
-      <div className="artwork-fallback" aria-hidden="true">
-        <span className="artwork-orbit" />
-        <span className="artwork-letter">
-          {name.replace(/[^a-z0-9]/gi, "").slice(0, 1)}
-        </span>
-        <span className="artwork-cross">+</span>
-        <span className="artwork-caption">{label}</span>
-      </div>
-      {entry?.banner && showBanner && !failed && (
+    <div
+      className={`catalog-artwork catalog-cover${feature ? " catalog-cover-feature" : ""}`}
+      data-tone={seed % 5}
+      data-long-title={name.length > 32}
+      data-motif={id === "orchestrator/gravitas" ? "checks" : seed % 4}
+    >
+      {hasSourceArtwork ? (
         <img
           className="catalog-banner"
-          src={entry.banner}
-          alt={`${name} source banner`}
+          src={banner}
+          alt=""
           loading="lazy"
           decoding="async"
           onError={() => setFailed(true)}
         />
+      ) : (
+        <div className="cover-print" aria-hidden="true">
+          <span className="cover-plate"><i /><i /><i /></span>
+          <span className="cover-copy">
+            <span className="cover-discipline">{label}</span>
+            <span className="cover-name">{name}</span>
+          </span>
+        </div>
       )}
-      <span className="artwork-open" aria-hidden="true">
-        ↗
-      </span>
+      {!feature && <span className="artwork-open" aria-hidden="true">↗</span>}
     </div>
   );
 }

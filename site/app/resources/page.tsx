@@ -1,3 +1,4 @@
+import { siteName } from "@/lib/brand";
 import { Suspense } from "react";
 import { CatalogBrowser } from "@/components/explorer/CatalogBrowser";
 import {
@@ -8,7 +9,7 @@ import {
   skills,
 } from "@/lib/registry";
 export const metadata = {
-  title: "Resources | SkillKit",
+  title: `Resources | ${siteName}`,
   description:
     "Explore developer tools, libraries, references, and collections by category and pricing.",
 };

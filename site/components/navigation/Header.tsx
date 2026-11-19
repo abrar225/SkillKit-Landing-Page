@@ -3,7 +3,7 @@ import { BrandLogo } from "@/components/BrandLogo";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Github, Menu, X } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   motion,
   useScroll,
@@ -22,17 +22,23 @@ export function Header() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [compact, setCompact] = useState(false);
+  const menu = useRef<HTMLButtonElement>(null);
+  const nav = useRef<HTMLElement>(null);
   const { scrollY, scrollYProgress } = useScroll();
   const reduced = useReducedMotion();
   useMotionValueEvent(scrollY, "change", (value) => setCompact(value > 75));
   useEffect(() => setOpen(false), [pathname]);
   useEffect(() => {
+    if (!open) return;
+    nav.current?.querySelector("a")?.focus({ preventScroll: true });
     const key = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setOpen(false);
+      if (event.key !== "Escape") return;
+      setOpen(false);
+      menu.current?.focus();
     };
     window.addEventListener("keydown", key);
     return () => window.removeEventListener("keydown", key);
-  }, []);
+  }, [open]);
   return (
     <header
       className={`site-header motion-header ${compact ? "is-compact" : ""}`}
@@ -42,6 +48,7 @@ export function Header() {
       <nav
         aria-label="Primary"
         id="primary-nav"
+        ref={nav}
         className={open ? "mobile-open" : ""}
       >
         {links.map((link) => {
@@ -89,11 +96,12 @@ export function Header() {
           Connect agent
         </ActionLink>
         <button
+          ref={menu}
           className="icon-button menu-toggle"
           aria-label={open ? "Close menu" : "Open menu"}
           aria-expanded={open}
           aria-controls="primary-nav"
-          onClick={() => setOpen(!open)}
+          onClick={() => setOpen((value) => !value)}
         >
           {open ? <X size={20} /> : <Menu size={20} />}
         </button>

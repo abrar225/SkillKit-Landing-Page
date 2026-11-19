@@ -1,5 +1,43 @@
 import fs from "node:fs";
 import path from "node:path";
+import verifiedSources from "./verified-skill-sources.json";
+
+type Credit = {
+  label: string;
+  href: string;
+  repository?: string;
+  documentBase?: string;
+  maintainer?: string;
+  pinnedCommit?: string;
+};
+
+const verified = verifiedSources as Record<string, {
+  repo: string;
+  path: string;
+  maintainer?: string;
+}>;
+
+function skillCredit(skill: Skill, source: { url?: unknown }): Credit | undefined {
+  const upstream = skill.upstream;
+  const override = verified[skill.id];
+  if (upstream || override) {
+    const repository = upstream?.repo ?? override.repo;
+    const url = upstream?.url ?? `https://github.com/${repository}`;
+    const ref = encodeURIComponent(upstream?.commit || upstream?.ref || "main");
+    const folder = (upstream?.path ?? override.path).split("/").map(encodeURIComponent).join("/");
+    return {
+      label: repository,
+      repository,
+      href: `${url}/tree/${ref}/${folder}`,
+      documentBase: `${url}/blob/${ref}/${folder}/`,
+      maintainer: override?.maintainer,
+      pinnedCommit: upstream?.commit,
+    };
+  }
+  if (skill.origin === "source-page-extraction" && typeof source.url === "string" && source.url.startsWith("https://")) {
+    return { label: new URL(source.url).hostname, href: source.url };
+  }
+}
 
 export type Skill = {
   id: string;
@@ -24,6 +62,7 @@ export type Skill = {
   capabilities: string[];
   files: number;
   catalogedAt?: string;
+  credit?: Credit;
 };
 
 export type Domain = {
@@ -89,6 +128,7 @@ export const skills = skillsFile.skills.map((skill) => {
     : {};
   return {
     ...skill,
+    credit: skillCredit(skill, source),
     catalogedAt:
       typeof source.retrievedAt === "string" ? source.retrievedAt : undefined,
   } as Skill;

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { ArrowDownToLine, ArrowUpRight, Layers2, Terminal } from "lucide-react";
+import { ArrowDownToLine, Terminal } from "lucide-react";
 import { recordSkillView } from "@/lib/catalog";
 import { CopyButton } from "@/components/ui/CopyButton";
 
@@ -11,7 +11,7 @@ const targets = [
   {
     id: "antigravity",
     label: "Antigravity",
-    destination: ".gemini/config/skills",
+    destination: ".agents/skills",
   },
   { id: "agents", label: "Other agents", destination: ".agents/skills" },
 ] as const;
@@ -99,69 +99,6 @@ export function SkillExportActions({ id, slug }: { id: string; slug: string }) {
         )}
       </details>
     </section>
-  );
-}
-
-export function SkillSourceArtwork({
-  repository,
-  owner,
-  sourceUrl,
-  media,
-}: {
-  repository: string;
-  owner: string;
-  sourceUrl: string;
-  media?: { logo?: string; banner?: string };
-}) {
-  const [bannerFailed, setBannerFailed] = useState(false);
-  const showBanner = repository !== "asgeirtj/system_prompts_leaks";
-  const [logoFailed, setLogoFailed] = useState(false);
-  return (
-    <figure className="detail-banner">
-      <span className="detail-source-word" aria-hidden="true">
-        {repository.split("/")[1]}
-      </span>
-      {media?.banner && showBanner && !bannerFailed && (
-        <img
-          className="detail-banner-image"
-          src={media.banner}
-          alt={`${repository} repository preview`}
-          onError={() => setBannerFailed(true)}
-          fetchPriority="high"
-        />
-      )}
-      <figcaption
-        className={`detail-banner-caption ${!media?.banner || bannerFailed ? "detail-banner-fallback" : ""}`}
-      >
-        {media?.logo && !logoFailed ? (
-          <img
-            className="detail-source-logo"
-            src={media.logo}
-            alt={`${owner} source avatar`}
-            width={64}
-            height={64}
-            onError={() => setLogoFailed(true)}
-          />
-        ) : (
-          <Layers2
-            className="detail-source-logo"
-            size={40}
-            aria-hidden="true"
-          />
-        )}
-        <p>
-          Source collection<strong>{repository}</strong>
-        </p>
-        <a
-          href={sourceUrl}
-          target="_blank"
-          rel="noreferrer"
-          aria-label={`Open ${repository} source collection`}
-        >
-          <ArrowUpRight size={23} />
-        </a>
-      </figcaption>
-    </figure>
   );
 }
 

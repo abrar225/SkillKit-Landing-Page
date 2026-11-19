@@ -1,5 +1,4 @@
 import Link from "next/link";
-import mediaManifest from "@/lib/media-manifest.json";
 import {
   ArrowLeft,
   ArrowUpRight,
@@ -13,11 +12,11 @@ import type { ReactNode } from "react";
 import { isValidElement, Children } from "react";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
+import { CatalogArtwork } from "./CatalogArtwork";
 import { domainNames, formatDate, skillTitle } from "@/lib/catalog";
 import type { SkillDetail } from "@/lib/registry";
 import {
   SkillExportActions,
-  SkillSourceArtwork,
   SkillVisitRecorder,
 } from "./SkillExportActions";
 
@@ -58,21 +57,11 @@ function sourceField(
 
 export function SkillDetailPage({ detail }: { detail: SkillDetail }) {
   const { skill, instructions, provenance } = detail;
-  const upstream = skill.upstream;
-  const repository =
-    upstream?.repo && /^[\w.-]+\/[\w.-]+$/.test(upstream.repo)
-      ? upstream.repo
-      : "abrar225/SkillKit";
-  const owner = repository.split("/")[0];
-  const repositoryUrl = `https://github.com/${repository}`;
-  const sourceUrl =
-    upstream?.url && upstream.path
-      ? `${upstream.url}/tree/${encodeURIComponent(upstream.commit || upstream.ref || "HEAD")}/${upstream.path.split("/").map(encodeURIComponent).join("/")}`
-      : `https://github.com/abrar225/SkillKit/tree/main/${skill.path}`;
-  const documentBase =
-    upstream?.url && upstream.path
-      ? `${upstream.url}/blob/${encodeURIComponent(upstream.commit || upstream.ref || "HEAD")}/${upstream.path}/`
-      : `https://github.com/abrar225/SkillKit/blob/main/${skill.path}/`;
+  const { credit } = skill;
+  const sourceUrl = credit?.href;
+  const catalogPath = skill.path.split("/").map(encodeURIComponent).join("/");
+  const documentBase = credit?.documentBase ??
+    `https://github.com/abrar225/SkillKit/blob/main/${catalogPath}/`;
   const resolveLink = (href: string | undefined) => {
     if (
       !href ||
@@ -88,7 +77,11 @@ export function SkillDetailPage({ detail }: { detail: SkillDetail }) {
     }
   };
   const license = sourceField(provenance, "license", skill.license);
-  const origin = sourceField(provenance, "origin", skill.origin);
+  const origin = credit?.pinnedCommit
+    ? "Pinned upstream"
+    : sourceUrl
+      ? "External source"
+      : "Catalog copy";
   const licenseStatus = sourceField(
     provenance,
     "licenseStatus",
@@ -111,19 +104,23 @@ export function SkillDetailPage({ detail }: { detail: SkillDetail }) {
         </Link>
         <p aria-current="page">{skill.displayName}</p>
       </nav>
-      <SkillSourceArtwork
-        repository={repository}
-        owner={owner}
-        sourceUrl={repositoryUrl}
-        media={
-          (
-            mediaManifest.skills as Record<
-              string,
-              { logo?: string; banner?: string }
-            >
-          )[skill.id]
-        }
-      />
+      <figure className="detail-skill-cover">
+        <CatalogArtwork
+          kind="skills"
+          id={skill.id}
+          name={skillTitle(skill.displayName)}
+          label={domainNames[skill.domain] ?? skill.domain}
+          feature
+        />
+        <figcaption>
+          <span>SkillKit catalog artwork</span>
+          {credit ? (
+            <a href={credit.href} target="_blank" rel="noreferrer">
+              {credit.label} <ArrowUpRight size={15} aria-hidden="true" />
+            </a>
+          ) : <span>Original source unverified</span>}
+        </figcaption>
+      </figure>
       <header className="detail-header">
         <p className="detail-domain">
           <Layers2 size={15} /> {domainNames[skill.domain] ?? skill.domain}
@@ -131,14 +128,11 @@ export function SkillDetailPage({ detail }: { detail: SkillDetail }) {
         </p>
         <h1>{skillTitle(skill.displayName)}</h1>
         <p className="detail-description">{skill.description}</p>
-        <a
-          href={sourceUrl}
-          target="_blank"
-          rel="noreferrer"
-          className="detail-source-link"
-        >
-          View source <ArrowUpRight size={15} />
-        </a>
+        {sourceUrl && (
+          <a href={sourceUrl} target="_blank" rel="noreferrer" className="detail-source-link">
+            View original source <ArrowUpRight size={15} />
+          </a>
+        )}
       </header>
       <section className="detail-facts" aria-label="Skill metadata">
         <dl>
@@ -169,7 +163,7 @@ export function SkillDetailPage({ detail }: { detail: SkillDetail }) {
           <dt>
             <Layers2 size={15} /> Origin
           </dt>
-          <dd>{origin.replace(/-/g, " ")}</dd>
+          <dd>{origin}</dd>
         </dl>
       </section>
       <section className="detail-body">
@@ -225,22 +219,25 @@ export function SkillDetailPage({ detail }: { detail: SkillDetail }) {
           />
           <section className="detail-source" id="detail-source">
             <p className="detail-rail-label">About this source</p>
-            <h2>{repository}</h2>
+            <h2>{credit?.label ?? "Original source unverified"}</h2>
             <dl>
+              {credit?.maintainer && <><dt>Upstream maintainer</dt><dd>{credit.maintainer}</dd></>}
               <dt>License status</dt>
               <dd>{licenseStatus}</dd>
               <dt>Skill identifier</dt>
               <dd>{skill.id}</dd>
             </dl>
-            {upstream?.commit && (
+            {credit?.pinnedCommit && (
               <p className="detail-commit">
                 <GitCommitHorizontal size={14} />
-                <code>{upstream.commit.slice(0, 12)}</code>
+                <code>{credit.pinnedCommit.slice(0, 12)}</code>
               </p>
             )}
-            <a href={sourceUrl} target="_blank" rel="noreferrer">
-              Inspect original files <ArrowUpRight size={14} />
-            </a>
+            {sourceUrl && (
+              <a href={sourceUrl} target="_blank" rel="noreferrer">
+                Inspect original files <ArrowUpRight size={14} />
+              </a>
+            )}
             {skill.capabilities.length > 0 && (
               <section className="detail-capabilities">
                 <h3>Included capabilities</h3>

@@ -1,3 +1,4 @@
+import { siteName } from "@/lib/brand";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { SkillDetailPage } from "@/components/explorer/SkillDetailPage";
@@ -18,9 +19,9 @@ export function generateStaticParams(): Params[] {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { domain, slug } = await params;
   const skill = skills.find((entry) => entry.id === `${domain}/${slug}`);
-  if (!skill) return { title: "Skill not found | SkillKit" };
+  if (!skill) return { title: `Skill not found | ${siteName}` };
   return {
-    title: `${skillTitle(skill.displayName)} | SkillKit`,
+    title: `${skillTitle(skill.displayName)} | ${siteName}`,
     description: skill.description,
   };
 }
