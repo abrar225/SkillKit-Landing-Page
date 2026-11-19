@@ -4,7 +4,7 @@ import Link from "next/link";
 import { ActionLink } from "./motion/ActionLink";
 import { Grid } from "@astryxdesign/core/Grid";
 import { useRouter } from "next/navigation";
-import { ArrowUpRight, ArrowRight, Cable } from "lucide-react";
+import { ArrowUpRight, Cable } from "lucide-react";
 import type { Domain, Resource, Skill } from "@/lib/registry";
 import { domainNames, skillHref } from "@/lib/catalog";
 import { BrandIntro } from "./motion/BrandIntro";

@@ -1,3 +1,4 @@
+import { SiteBackdrop } from "./motion/SiteBackdrop";
 import { BrandLogo } from "@/components/BrandLogo";
 import Link from "next/link";
 import { ActionLink } from "./motion/ActionLink";
@@ -9,6 +10,7 @@ import { formatDate } from "@/lib/catalog";
 export function SiteShell({ children }: { children: React.ReactNode }) {
   return (
     <>
+      <SiteBackdrop />
       <a href="#main-content" className="skip-link">
         Skip to content
       </a>

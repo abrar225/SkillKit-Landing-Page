@@ -737,3 +737,18 @@
 @media (prefers-reduced-motion: reduce) {
   .spiral-card .catalog-artwork { transform: none; transition: none; }
 }
+
+body { isolation: isolate; }
+
+.site-signal-field {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  pointer-events: none;
+}
+
+@media (forced-colors: active) {
+  .site-signal-field { display: none; }
+}
