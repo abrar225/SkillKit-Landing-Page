@@ -649,3 +649,91 @@
   height: 44px;
   margin: -22px 0 0 -22px;
 }
+
+.catalog-spiral {
+  --spiral-card-width: clamp(12rem, 36vw, 27rem);
+  background: radial-gradient(ellipse at 50% 36%, #2c3036, var(--ink) 76%);
+  border-block: 1px solid var(--line);
+}
+
+.spiral-track {
+  position: relative;
+  display: flex;
+  gap: clamp(0.85rem, 3vw, 2.5rem);
+  margin: 0;
+  padding: clamp(2.5rem, 6vw, 5rem) max(0px, calc((100% - var(--spiral-card-width)) / 2)) 2.5rem;
+  overflow: auto hidden;
+  list-style: none;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: thin;
+  scrollbar-color: #74796d transparent;
+}
+
+.spiral-slot {
+  flex: 0 0 var(--spiral-card-width);
+  min-width: 0;
+  scroll-snap-align: center;
+}
+
+.spiral-card {
+  position: relative;
+  display: grid;
+  gap: 0.25rem;
+  padding: 0.65rem 0.65rem 0.85rem;
+  min-height: 100%;
+  border: 1px solid #474b42;
+  border-radius: 0.85rem;
+  background: #181a18;
+  transform: perspective(860px)
+    translateY(calc(var(--spiral-depth, 0) * 0.85rem))
+    rotateY(calc(var(--spiral-angle, 0) * -23deg))
+    rotateZ(calc(var(--spiral-angle, 0) * 4deg));
+}
+
+.catalog-page .spiral-card .catalog-artwork {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: 0.45rem;
+}
+
+.spiral-card strong { font-size: clamp(1rem, 2.5vw, 1.55rem); overflow-wrap: anywhere; }
+.spiral-card small { color: #b9beb3; text-transform: capitalize; }
+.spiral-card:focus-visible { outline: 2px solid var(--catalog-accent); outline-offset: 3px; }
+.spiral-external { position: absolute; bottom: 1rem; right: 0.8rem; }
+.spiral-card:has(.spiral-external) small { padding-right: 1.5rem; }
+
+.spiral-controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.8rem;
+}
+
+.spiral-controls button {
+  display: grid;
+  place-items: center;
+  inline-size: 2.75rem;
+  block-size: 2.75rem;
+  border: 1px solid #62695d;
+  border-radius: 50%;
+}
+
+.spiral-controls button:not(:disabled):is(:hover, :focus-visible) {
+  color: var(--kit-ink);
+  background: var(--catalog-accent);
+}
+
+.spiral-controls button:disabled { opacity: 0.38; }
+.spiral-controls output { font-variant-numeric: tabular-nums; }
+
+.spiral-track[data-wheel-active="true"] { scroll-snap-type: none; }
+
+.spiral-card .catalog-artwork {
+  transform: skewY(var(--spiral-wobble, 0deg));
+  transition: transform 180ms var(--kit-ease);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spiral-card .catalog-artwork { transform: none; transition: none; }
+}

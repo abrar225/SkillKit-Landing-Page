@@ -4,7 +4,7 @@ import { useDeferredValue, useEffect, useMemo, useRef, useState } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useSearchParams } from "next/navigation";
-import { ArrowDownUp, BookOpen, Boxes, Grid2X2, List, Search, X } from "lucide-react";
+import { ArrowDownUp, BookOpen, Boxes, Grid2X2, List, Orbit, Search, X } from "lucide-react";
 import type { Domain, Resource, Skill } from "@/lib/registry";
 import { searchResources, searchSkills } from "@/lib/search";
 import {
@@ -13,6 +13,7 @@ import {
   readViewCounts,
   type ViewCounts,
 } from "@/lib/catalog";
+import { CatalogSpiral } from "./CatalogSpiral";
 import { SkillCard } from "./SkillCard";
 import { ResourceCard } from "./ResourceCard";
 
@@ -42,7 +43,8 @@ export function CatalogBrowser({
   const capability = params.get("capability") ?? "all";
   const pricing = params.get("pricing") ?? "all";
   const sort = params.get("sort") ?? "name";
-  const [layout, setLayout] = useState("grid");
+  const requestedLayout = params.get("view");
+  const layout = requestedLayout === "grid" || requestedLayout === "list" ? requestedLayout : "spiral";
   const [visible, setVisible] = useState(24);
   const [views, setViews] = useState<ViewCounts>({});
   const deferredQuery = useDeferredValue(query);
@@ -52,7 +54,7 @@ export function CatalogBrowser({
     window.addEventListener("storage", sync);
     return () => window.removeEventListener("storage", sync);
   }, []);
-  const update = (key: string, value: string) => {
+  const update = (key: string, value: string, resetVisible = true) => {
     const next = new URLSearchParams(params.toString());
     if (value === "all" || value === "" || (key === "sort" && value === "name"))
       next.delete(key);
@@ -62,10 +64,11 @@ export function CatalogBrowser({
       "",
       `${window.location.pathname}${next.size ? `?${next}` : ""}`,
     );
-    setVisible(24);
+    if (resetVisible) setVisible(24);
   };
   const reset = () => {
-    window.history.replaceState(null, "", window.location.pathname);
+    const view = params.get("view");
+    window.history.replaceState(null, "", view ? `?view=${encodeURIComponent(view)}` : window.location.pathname);
     setVisible(24);
   };
 
@@ -125,7 +128,7 @@ export function CatalogBrowser({
   ]);
   useEffect(() => {
     const grid = resultsGrid.current;
-    if (!grid || layout === "list") return;
+    if (!grid || layout !== "grid") return;
     const media = gsap.matchMedia(grid);
     media.add("(prefers-reduced-motion: no-preference)", () => {
       const art = grid.querySelectorAll<HTMLElement>(".catalog-artwork");
@@ -233,16 +236,25 @@ export function CatalogBrowser({
               <button
                 aria-label="Grid view"
                 aria-pressed={layout === "grid"}
-                onClick={() => setLayout("grid")}
+                onClick={() => update("view", "grid", false)}
               >
                 <Grid2X2 size={16} />
               </button>
               <button
                 aria-label="List view"
                 aria-pressed={layout === "list"}
-                onClick={() => setLayout("list")}
+                onClick={() => update("view", "list", false)}
               >
                 <List size={17} />
+              </button>
+              <button
+                type="button"
+                aria-label="Spiral view"
+                title="Spiral view"
+                aria-pressed={layout === "spiral"}
+                onClick={() => update("view", "spiral", false)}
+              >
+                <Orbit size={17} aria-hidden="true" />
               </button>
             </div>
           </div>
@@ -362,29 +374,40 @@ export function CatalogBrowser({
               </button>
             </div>
           )}
-          <div
-            className={`catalog-grid ${layout === "list" ? "list-layout" : ""} ${mode === "resources" ? "resource-grid" : ""}`}
-            ref={resultsGrid}
-            aria-busy={query !== deferredQuery}
-          >
-            {result
-              .slice(0, visible)
-              .map((item) =>
-                mode === "skills" ? (
-                  <SkillCard
-                    key={item.id}
-                    skill={item as Skill}
-                    views={
-                      collection === "viewed"
-                        ? Number(views[item.id]) || 0
-                        : undefined
-                    }
-                  />
-                ) : (
-                  <ResourceCard key={item.id} resource={item as Resource} />
-                ),
-              )}
-          </div>
+          {layout === "spiral" ? (
+            result.length > 0 && (
+              <CatalogSpiral
+                key={JSON.stringify([mode, deferredQuery, group, capability, collection, pricing, sort])}
+                mode={mode}
+                items={result.slice(0, visible)}
+                busy={query !== deferredQuery}
+              />
+            )
+          ) : (
+            <div
+              className={`catalog-grid ${layout === "list" ? "list-layout" : ""} ${mode === "resources" ? "resource-grid" : ""}`}
+              ref={resultsGrid}
+              aria-busy={query !== deferredQuery}
+            >
+              {result
+                .slice(0, visible)
+                .map((item) =>
+                  mode === "skills" ? (
+                    <SkillCard
+                      key={item.id}
+                      skill={item as Skill}
+                      views={
+                        collection === "viewed"
+                          ? Number(views[item.id]) || 0
+                          : undefined
+                      }
+                    />
+                  ) : (
+                    <ResourceCard key={item.id} resource={item as Resource} />
+                  ),
+                )}
+            </div>
+          )}
           {result.length === 0 && (
             <div className="empty-state">
               <Search size={30} />
