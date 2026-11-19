@@ -23,6 +23,8 @@ test("MCP catalog tools read real data and return an exact recursive export plan
     assert.deepEqual(
       result.tools.map((tool) => tool.name).sort(),
       [
+        "recommend_workflow",
+        "read_skill_file",
         "search_skills",
         "get_skill",
         "list_domains",

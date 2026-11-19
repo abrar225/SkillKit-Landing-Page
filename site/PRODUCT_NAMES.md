@@ -1,6 +1,6 @@
 # Product name directions
 
-Creative candidates for the combined agent-skills, developer-resource, and MCP platform. These are naming ideas, not verified trademark or domain availability claims. No candidate has been applied to the live brand.
+Creative candidates for the combined agent-skills, developer-resource, and MCP platform. These are naming ideas, not verified trademark or domain availability claims. The site uses SkillKit.
 
 - **Runework** — instructions become useful work. Distinctive, expressive, and suited to a visual identity made from glyphs and moving paths.
 - **Agentloom** — skills and resources woven into an agent’s workflow. The clearest description of what the product does.
