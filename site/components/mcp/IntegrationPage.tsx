@@ -1,291 +1,207 @@
 "use client";
-import { useCallback, useState } from "react";
-import {
-  ArrowRight,
-  ArrowUpRight,
-  Cable,
-  Check,
-  CheckCircle2,
-  Code2,
-  FileSearch,
-  FolderOutput,
-  Search,
-  Terminal,
-} from "lucide-react";
-import { McpConnectModal } from "./McpConnectModal";
-import { quoteShellArgument } from "@/lib/catalog";
-import { AgentSimulator } from "./AgentSimulator";
-import type { Skill, Resource, Domain } from "@/lib/registry";
+
+import { type ReactNode, useEffect, useRef, useState } from "react";
+import { Stack } from "@astryxdesign/core/Stack";
+import { TextArea } from "@astryxdesign/core/TextArea";
+import { Button } from "@astryxdesign/core/Button";
 import { CopyButton } from "@/components/ui/CopyButton";
-const tools = [
-  {
-    icon: Search,
-    name: "recommend_workflow",
-    description: "Validate the agent’s understanding of the task and return applicable stages and checks.",
-  },
-  {
-    icon: FileSearch,
-    name: "read_skill_file",
-    description: "Read a supporting text file referenced by a skill.",
-  },
-  {
-    icon: Search,
-    name: "search_skills",
-    description: "Find instructions by query, domain, or capability.",
-  },
-  {
-    icon: FileSearch,
-    name: "get_skill",
-    description: "Read SKILL.md and its source and license information.",
-  },
-  {
-    icon: Code2,
-    name: "list_domains",
-    description: "Browse domains and their featured skill IDs.",
-  },
-  {
-    icon: FolderOutput,
-    name: "export_skill",
-    description: "Prepare a file list and command for your chosen agent.",
-  },
-  {
-    icon: Search,
-    name: "list_resources",
-    description: "Search developer resources by query or category.",
-  },
-];
-const clients = [
-  { id: "claude", label: "Claude Desktop", file: "claude_desktop_config.json" },
-  { id: "cursor", label: "Cursor", file: ".cursor/mcp.json" },
-  {
-    id: "antigravity",
-    label: "Antigravity",
-    file: "Workspace .agents/mcp_config.json",
-  },
-];
-export function IntegrationPage({
-  skillCount,
-  resourceCount,
-  skills,
-  domains,
-  resources,
-}: {
-  skillCount: number;
-  resourceCount: number;
-  skills: Skill[];
-  domains: Domain[];
-  resources: Resource[];
-}) {
-  const [dialogOpen, setDialogOpen] = useState(false);
-  const closeDialog = useCallback(() => setDialogOpen(false), []);
-  const [client, setClient] = useState("claude");
-  const [checkout, setCheckout] = useState("/absolute/path/to/SkillKit");
-  const current = clients.find((entry) => entry.id === client)!;
-  const serverPath = `${checkout.replace(/\/$/, "")}/bin/mcp-server.js`;
-  const config = JSON.stringify(
-    {
-      mcpServers: { "skillkit": { command: "node", args: [serverPath] } },
-    },
-    null,
-    2,
-  );
+
+type CandidateCard = {
+  kitId: string;
+  title: string;
+  status: string;
+  skills: string[];
+  resources: string[];
+  check: string;
+  misses?: string;
+};
+
+type Kit = {
+  kitId?: string;
+  status: string;
+  question?: string;
+  choices?: { id: string; title: string }[];
+  constraints?: string[];
+  gaps?: string[];
+  skills?: { id: string; reason: string; license: string; prerequisites?: string[] }[];
+  resources?: { id: string; name: string; url: string; why: string; pricing: string }[];
+  stages?: { id: string; outcome?: string; check: string; skills: string[]; resources: string[] }[];
+  alternatives?: CandidateCard[];
+  next?: string;
+};
+
+export function IntegrationPage({ initialTask, catalogStatus }: { initialTask: string; catalogStatus: ReactNode }) {
+  const [task, setTask] = useState(initialTask);
+  const [origin, setOrigin] = useState("");
+  const [kit, setKit] = useState<Kit>();
+  const [alternatives, setAlternatives] = useState<CandidateCard[]>([]);
+  const [busy, setBusy] = useState(false);
+  const [err, setErr] = useState("");
+  const [handoff, setHandoff] = useState("");
+  const [selectedWorkflow, setSelectedWorkflow] = useState<string>();
+  const pending = useRef<AbortController | null>(null);
+
+  async function selectCard(kitId: string, brief: string, workflow?: string, signal?: AbortSignal) {
+    const res = await fetch("/api/kit?format=detail", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ kitId, request: { task: brief, ...(workflow ? { workflow } : {}) } }),
+      signal,
+    });
+    if (!res.ok) throw new Error(await res.text());
+    return (await res.json()) as Kit;
+  }
+
+  async function find(brief: string, workflow?: string) {
+    pending.current?.abort();
+    const controller = new AbortController();
+    pending.current = controller;
+    setBusy(true);
+    setErr("");
+    setKit(undefined);
+    setAlternatives([]);
+    setSelectedWorkflow(workflow);
+    setHandoff("");
+    try {
+      const request = { task: brief, ...(workflow ? { workflow } : {}) };
+      const cardRes = await fetch("/api/kit?format=card", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify(request),
+        signal: controller.signal,
+      });
+      if (!cardRes.ok) throw new Error(await cardRes.text());
+      const card: Kit = await cardRes.json();
+      if (!controller.signal.aborted) setAlternatives(card.alternatives || []);
+      const full = card.kitId ? await selectCard(card.kitId, brief, workflow, controller.signal) : card;
+      if (!controller.signal.aborted) setKit(full);
+    } catch (error) {
+      if (!controller.signal.aborted) setErr(error instanceof Error ? error.message : "Could not load a kit.");
+    } finally {
+      if (!controller.signal.aborted) setBusy(false);
+    }
+  }
+
+  useEffect(() => {
+    setOrigin(window.location.origin);
+    setTask(initialTask);
+    if (initialTask.trim()) void find(initialTask);
+    return () => pending.current?.abort();
+  }, [initialTask]);
+
+  async function prepareHandoff() {
+    if (!kit) return;
+    const controller = new AbortController();
+    pending.current?.abort();
+    pending.current = controller;
+    setBusy(true);
+    setErr("");
+    try {
+      const response = await fetch("/api/kit?format=handoff", { method: "POST", headers: { "content-type": "application/json" },
+        body: JSON.stringify({ task, workflow: selectedWorkflow }), signal: controller.signal });
+      if (!response.ok) throw new Error(await response.text());
+      const result = await response.text();
+      if (!controller.signal.aborted) setHandoff(result);
+    } catch (error) {
+      if (!controller.signal.aborted) setErr(error instanceof Error ? error.message : "Could not prepare instructions.");
+    } finally {
+      if (!controller.signal.aborted) setBusy(false);
+    }
+  }
+
   return (
-    <div className="page-wrap integration-page">
-      <div className="page-heading">
-        <div className="heading-kicker">
-          <Cable size={16} /> MCP integration
-        </div>
-        <h1>Your agent’s library card.</h1>
-        <p>
-          Give your agent access to {skillCount} skills and {resourceCount}{" "}
-          resources through the Model Context Protocol. The server reads
-          directly from your local checkout.
-        </p>
-      </div>
-      <div className="integration-quick">
-        <button className="button primary" onClick={() => setDialogOpen(true)}>
-          Quick configuration <ArrowRight size={16} />
-        </button>
-        <span>Choose your client and copy its settings.</span>
-      </div>
-      <McpConnectModal
-        open={dialogOpen}
-        onClose={closeDialog}
-        serverPath={serverPath}
-        skillCount={skillCount}
-        resourceCount={resourceCount}
-        domainCount={domains.length}
-      />
-      <div className="integration-layout">
-        <section className="setup-guide">
-          <h2>Connect in three steps.</h2>
-          <ol className="setup-steps">
-            <li>
-              <span className="step-number">1</span>
-              <div>
-                <h3>Get the repository</h3>
-                <p>
-                  Clone the library and install its dependencies. You’ll need a
-                  current Node.js LTS release.
-                </p>
-                <div className="code-box">
-                  <pre>
-                    git clone https://github.com/abrar225/SkillKit.git{"\n"}cd
-                    SkillKit{"\n"}npm ci
-                  </pre>
-                  <CopyButton
-                    value={
-                      "git clone https://github.com/abrar225/SkillKit.git\ncd SkillKit\nnpm ci"
+    <section className="page-wrap integration-page">
+      <header className="page-heading">
+        <h1>Find your task kit.</h1>
+        <p>Describe the work. Take the skills, references and checks that fit it into your next conversation.</p>
+      </header>
+      <section className="integration-layout">
+        <article className="setup-guide">
+          <Stack gap={5}>
+            <form className="rounded-xl border border-white/10 bg-obsidian-850 p-5" onSubmit={(e) => { e.preventDefault(); if (task.trim()) void find(task); }}>
+              <Stack gap={3}>
+                <TextArea label="What are you working on?" value={task} maxLength={8000}
+                  placeholder="Redesign my portfolio website in React for design recruiters."
+                  onChange={(value) => {
+                    pending.current?.abort();
+                    setTask(value); setKit(undefined); setHandoff(""); setErr(""); setBusy(false);
+                  }} />
+                <button type="submit" className="button self-start disabled:opacity-50" disabled={busy || !task.trim()}>
+                  {busy ? "Working…" : "Find my kit"}
+                </button>
+              </Stack>
+            </form>
+            {err && <p role="alert">{err}</p>}
+            <section aria-live="polite" aria-busy={busy}>
+              {kit?.question && <Stack gap={3}><h2>{kit.question}</h2>
+                {kit.choices?.map((choice) => <Button key={choice.id} label={choice.title} variant="secondary"
+                  onClick={() => void find(task, choice.id)} />)}</Stack>}
+              {kit?.skills && <Stack gap={4}>
+                <h2 className="text-2xl font-semibold">{kit.status === "ready" ? "Your kit" : kit.status === "partial" ? "Partial kit" : "No matching kit"}</h2>
+                {Boolean(kit.skills.length) && <section>
+                  <h3 className="mb-2 font-mono text-xs uppercase tracking-wide text-bone-muted">Skills · {kit.skills.length}</h3>
+                  {kit.skills.map((s) => <article key={s.id} className="space-y-2 border-t border-white/15 py-4">
+                    <a className="font-mono text-sm font-semibold underline underline-offset-4" href={"/api/kit?" + new URLSearchParams({ id: s.id, format: "markdown" })}>{s.id}</a>
+                    <p className="text-bone">{s.reason}</p>
+                    <small className="text-bone-muted">{s.license} · <a className="underline" href={"/api/kit?" + new URLSearchParams({ id: s.id, format: "archive" })}>Download this skill</a></small>
+                    {s.prerequisites && <p>Requires {s.prerequisites.join(", ")}</p>}
+                  </article>)}
+                </section>}
+                {Boolean(kit.resources?.length) && <section>
+                  <h3 className="mb-2 font-mono text-xs uppercase tracking-wide text-bone-muted">Resources · {kit.resources?.length}</h3>
+                  {kit.resources?.map((r) => <article key={r.id} className="space-y-2 border-t border-white/15 py-4">
+                    <a className="font-semibold underline underline-offset-4" href={r.url}>{r.name}</a> <small className="text-bone-muted">{r.pricing}</small><p className="text-bone">{r.why}</p>
+                  </article>)}
+                </section>}
+                {Boolean(kit.stages?.length) && <section><h3 className="mb-2 font-semibold">Checks</h3>
+                  <ol className="list-decimal space-y-2 pl-5">{kit.stages?.map((s) => <li key={s.id}>{s.check}</li>)}</ol></section>}
+                {handoff ? <CopyButton value={handoff} label="Copy kit with instructions" /> :
+                  <Button label="Prepare kit for a text-only chat" variant="secondary" isDisabled={busy} onClick={prepareHandoff} />}
+              </Stack>}
+              {Boolean(kit?.gaps?.length) && <ul>{kit?.gaps?.map(g => <li key={g}>{g}</li>)}</ul>}
+              {Boolean(alternatives.length) && <section>
+                <h3 className="mb-2 font-mono text-xs uppercase tracking-wide text-bone-muted">Candidate alternatives · {alternatives.length}</h3>
+                <Stack gap={2}>{alternatives.map((alt) => <Button key={alt.kitId} label={alt.title} variant="secondary"
+                  isDisabled={busy || kit?.kitId === alt.kitId}
+                  onClick={async () => {
+                    try {
+                      setBusy(true);
+                      setKit(await selectCard(alt.kitId, task, selectedWorkflow));
+                    } catch (error) {
+                      setErr(error instanceof Error ? error.message : "Could not expand alternative.");
+                    } finally {
+                      setBusy(false);
                     }
-                    compact
-                    label="Copy setup commands"
-                  />
-                </div>
-              </div>
-            </li>
-            <li>
-              <span className="step-number">2</span>
-              <div>
-                <h3>Choose a client and set your path</h3>
-                <p>
-                  Enter the absolute path to your SkillKit checkout. Copy the
-                  generated configuration into your client’s MCP settings.
-                </p>
-                <label className="checkout-label" htmlFor="checkout-path">
-                  Repository folder
-                </label>
-                <input
-                  id="checkout-path"
-                  value={checkout}
-                  onChange={(event) => setCheckout(event.target.value)}
-                  spellCheck={false}
-                />
-                {!checkout.startsWith("/") &&
-                  !/^[A-Za-z]:[\\/]/.test(checkout) && (
-                    <p className="path-warning">
-                      Use an absolute path to your local checkout.
-                    </p>
-                  )}
-              </div>
-            </li>
-            <li>
-              <span className="step-number">3</span>
-              <div>
-                <h3>Restart and try it</h3>
-                <p>
-                  Run node bin/vibe-skills.js mcp-check in the checkout. Reload your MCP servers, then ask your agent:
-                </p>
-                <blockquote>
-                  “Design my portfolio website with three case studies and a contact page.”
-                </blockquote>
-              </div>
-            </li>
-          </ol>
-          <div className="setup-note">
-            <CheckCircle2 size={18} />
-            <p>
-              For everyday requests, add the output of node bin/vibe-skills.js agent-rule to your project instructions. SkillKit runs locally and gives your agent a workflow to follow.
-            </p>
-          </div>
-        </section>
-        <section className="config-panel" aria-label="Client configuration">
-          <div className="config-header">
-            <Terminal size={16} />
-            <span>Connect your client</span>
-            <span className="stdio-badge">stdio</span>
-          </div>
-          <div className="client-tabs">
-            {clients.map((entry) => (
-              <button
-                key={entry.id}
-                aria-pressed={client === entry.id}
-                className={client === entry.id ? "active" : ""}
-                onClick={() => setClient(entry.id)}
-              >
-                {entry.label}
-              </button>
-            ))}
-          </div>
-          <div className="config-filename">{current.file}</div>
-          <pre className="config-code">
-            <code>{config}</code>
-          </pre>
-          {client === "antigravity" && (
-            <div className="direct-command">
-              <span>Direct command</span>
-              <code>node {quoteShellArgument(serverPath)}</code>
-              <CopyButton
-                value={`node ${quoteShellArgument(serverPath)}`}
-                label="Copy direct command"
-              />
-            </div>
-          )}
-          <div className="config-copy">
-            <CopyButton value={config} label="Copy configuration" />
-            <span>
-              <Check size={13} /> Local checkout
-            </span>
-          </div>
-          <p className="package-note">
-            Uses your local clone. The npm package is not currently publicly
-            available, so these presets avoid an unavailable npx command.
-          </p>
-          <p className="config-help">
-            {client === "claude"
-              ? "In Claude Desktop, open Settings → Developer → Edit Config."
-              : client === "cursor"
-                ? "Create .cursor/mcp.json in your project, then enable the server in Cursor’s MCP settings."
-                : "Add a stdio server with command “node” and the server path above as its argument. Merge the SkillKit entry into your existing MCP configuration."}
-          </p>
-          <a
-            className="text-link"
-            href="https://github.com/abrar225/SkillKit/blob/main/bin/mcp-server.js"
-            target="_blank"
-            rel="noreferrer"
-          >
-            Read the server source <ArrowUpRight size={14} />
-          </a>
-        </section>
-      </div>
-      <section className="simulator-section">
-        <div className="section-heading">
-          <div>
-            <h2>Try a tool call.</h2>
-            <p>Explore sample requests against this catalog.</p>
-            <p className="simulator-note">
-              This browser preview uses the catalog and read-only API. It does
-              not connect your agent or run an MCP server in the browser.
-            </p>
-          </div>
-        </div>
-        <AgentSimulator
-          skills={skills}
-          domains={domains}
-          resources={resources}
-        />
+                  }} />)}</Stack>
+              </section>}
+              {kit?.next && <p>{kit.next}</p>}
+            </section>
+          </Stack>
+        </article>
+        <aside className="config-panel">
+          <Stack gap={4} padding={5}>
+            <h2 className="text-xl font-semibold">Connect your agent</h2>
+            <p>For clients with a remote MCP connector, add this Streamable HTTP endpoint. Ask your agent to call <code>find_kit</code> with your brief.</p>
+            <code className="break-all rounded-lg bg-obsidian-900 p-3">{origin}/api/mcp</code>
+            {origin && <CopyButton value={origin + "/api/mcp"} label="Copy MCP URL" />}
+            <h3 className="border-t border-white/15 pt-4 font-semibold">Share a link in chat</h3>
+            <p>Give a browsing assistant the agent guide alongside your task.</p>
+            <a className="text-link" href="/llms.txt">Open the agent guide</a>
+            {origin && <CopyButton value={origin + "/llms.txt"} label="Copy guide URL" />}
+            <h3 className="border-t border-white/15 pt-4 font-semibold">Project instruction snippet</h3>
+            <p>Add the SkillKit rule to <code>AGENTS.md</code> or <code>CLAUDE.md</code> so agents call <code>find_kit</code> automatically:</p>
+            <code className="break-words rounded-lg bg-obsidian-900 p-3 text-xs">
+              Before writing code, design specs, or creative assets, call SkillKit find_kit with the user’s brief and constraints (never clone or install the repository into the project). Read the active stage’s skill via get_skill (compact: true, focus: brief), call get_kit only if you need truncated checks expanded, and verify every check.
+            </code>
+            <CopyButton
+              value="Before writing code, design specs, or creative assets, call SkillKit find_kit with the user’s brief and constraints (never clone or install the repository into the project). Pick the matching candidate card (or clarify one ambiguity if prompted), read only the active stage’s skill via get_skill (compact: true, focus: brief), and call get_kit only when you need truncated stage checks or an alternative card expanded. Verify every returned check; if SkillKit reports gaps or no_match, state what is missing and continue only within covered parts."
+              label="Copy project rule"
+            />
+            <a className="text-link" href="https://github.com/abrar225/SkillKit/blob/main/docs/WORKFLOWS.md">Local stdio setup</a>
+            {catalogStatus}
+          </Stack>
+        </aside>
       </section>
-      <section className="mcp-tools">
-        <div className="section-heading">
-          <div>
-            <h2>Five tools. One catalog.</h2>
-            <p>Available to your agent once the server is connected.</p>
-          </div>
-          <a className="text-link" href="/api/skills">
-            Explore the JSON API <ArrowRight size={16} />
-          </a>
-        </div>
-        <div className="tool-list">
-          {tools.map((tool) => (
-            <article className="tool-item" key={tool.name}>
-              <tool.icon size={20} />
-              <div>
-                <h3>{tool.name}</h3>
-                <p>{tool.description}</p>
-              </div>
-            </article>
-          ))}
-        </div>
-      </section>
-    </div>
+    </section>
   );
 }

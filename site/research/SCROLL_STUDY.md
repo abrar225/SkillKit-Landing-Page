@@ -27,3 +27,9 @@ Captured the loaded curved gallery with framed work, changed collection with the
 - Motion effects clean up on unmount. Reduced motion removes smooth scrolling and decorative motion. Touch input keeps native scrolling.
 
 Product naming ideas are in ../PRODUCT_NAMES.md. None has been applied or checked for trademark/domain availability.
+
+## Shutabug follow-up, November 19
+
+The print shop presents a spatial run of collections. Right Arrow advanced from “It's 2008 and you're watching MTV” to “The Beautiful Game” and changed the index from 01 to 02. Enter opened a collection view with a return control, introduction and individual pieces. The Info page uses a distinct editorial layout with a large nameplate, project credits, press and selected projects. Its ordinary vertical scroll contrasts with the shop's horizontal collection control.
+
+SkillKit applies the progression from collection discovery to focused detail with three linked entry points and a sticky graphic that follows normal vertical scroll. Hover and keyboard focus can preview a destination. The catalog pages use a conventional filter and result layout, with their own mastheads and the same artwork treatment for source banners.

@@ -1670,6 +1670,34 @@
     "antigravity-subagents": {
       "sourceUrl": "https://antigravity.google/docs/subagents",
       "siteName": "Google Antigravity Docs"
+    },
+    "resolve-editor-training": {
+      "sourceUrl": "https://www.blackmagicdesign.com/products/davinciresolve/training",
+      "siteName": "DaVinci Resolve editing and post-production training"
+    },
+    "after-effects-expressions": {
+      "sourceUrl": "https://helpx.adobe.com/after-effects/desktop/work-with-expressions/expression-basics/expression-basics.html",
+      "siteName": "After Effects expression basics"
+    },
+    "premiere-text-editing": {
+      "sourceUrl": "https://helpx.adobe.com/premiere-pro/using/text-based-editing.html",
+      "siteName": "Premiere text-based editing"
+    },
+    "remotion-captions": {
+      "sourceUrl": "https://www.remotion.dev/docs/captions/",
+      "siteName": "Remotion caption data and rendering"
+    },
+    "inkscape-pdf": {
+      "sourceUrl": "https://inkscape-manuals.readthedocs.io/en/latest/export-pdf.html",
+      "siteName": "Inkscape PDF export guide"
+    },
+    "figma-component-naming": {
+      "sourceUrl": "https://help.figma.com/hc/en-us/articles/360038663994-Name-and-organize-components",
+      "siteName": "Figma component naming and organization"
+    },
+    "docker-build-practices": {
+      "sourceUrl": "https://docs.docker.com/build/building/best-practices/",
+      "siteName": "Docker build best practices"
     }
   }
 }

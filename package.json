@@ -1,10 +1,11 @@
 {
   "name": "@abrar225/skills",
-  "version": "1.0.0",
+  "version": "0.0.1",
   "description": "SkillKit: a curated, source-traceable library of agent skills and developer resources",
   "main": "bin/vibe-skills.js",
   "bin": {
-    "vibe-skills": "./bin/vibe-skills.js"
+    "vibe-skills": "./bin/vibe-skills.js",
+    "skillkit": "./bin/vibe-skills.js"
   },
   "scripts": {
     "build:registry": "python3 scripts/build-registry.py",
@@ -16,11 +17,14 @@
     "list": "node bin/vibe-skills.js list",
     "search": "node bin/vibe-skills.js search",
     "scan": "node bin/vibe-skills.js scan",
-    "export:all": "node bin/vibe-skills.js export --target agents",
+    "export:all": "node bin/vibe-skills.js export --target agents --all",
     "export:antigravity": "node bin/vibe-skills.js export --target antigravity",
     "export:claude": "node bin/vibe-skills.js export --target claude",
     "export:cursor": "node bin/vibe-skills.js export --target cursor",
-    "verify:upstream": "python3 scripts/import-skills.py --check"
+    "verify:upstream": "python3 scripts/import-skills.py --check",
+    "serve": "node bin/http-server.js",
+    "bench": "node bench/review.mjs",
+    "gat": "node bench/gat/run.mjs"
   },
   "keywords": [
     "ai-agent",
@@ -44,6 +48,8 @@
   },
   "homepage": "https://github.com/abrar225/SkillKit#readme",
   "dependencies": {
-    "@modelcontextprotocol/sdk": "^1.32.2"
+    "@hono/node-server": "^2.1.9",
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "tar": "^7.5.23"
   }
 }

@@ -39,6 +39,7 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
             <Link href="/skills">Browse skills</Link>
             <Link href="/resources">Find resources</Link>
             <Link href="/mcp">Connect with MCP</Link>
+            <a href="/llms.txt">Agent guide</a>
             <a
               href="https://github.com/abrar225/SkillKit"
               target="_blank"

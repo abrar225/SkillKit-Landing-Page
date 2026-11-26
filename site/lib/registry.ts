@@ -161,16 +161,14 @@ export function getSkillDetail(id: string): SkillDetail | null {
   const sourceFile = path.join(skillDir, "SOURCE.json");
 
   if (!fs.existsSync(skillFile)) return null;
+  const provenance = fs.existsSync(sourceFile) ? JSON.parse(fs.readFileSync(sourceFile, "utf8")) : null;
+  if (provenance) delete provenance.originalPath;
 
   return {
     skill,
-    instructions: fs.readFileSync(skillFile, "utf8"),
-    provenance: fs.existsSync(sourceFile)
-      ? (JSON.parse(fs.readFileSync(sourceFile, "utf8")) as Record<
-          string,
-          unknown
-        >)
-      : null,
+    instructions: require("../../lib/catalog-policy").mayDeliver(id)
+      ? require("../../lib/kit-reader").readEntry(repoRoot, id).instructions : "Metadata only. Permission to distribute these instructions has not been verified.",
+    provenance,
   };
 }
 

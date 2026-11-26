@@ -62,7 +62,6 @@ export function Landing({
     <>
       <BrandIntro />
       <KineticHero
-        skills={stats.skills}
         resources={stats.resources}
         generatedAt={generatedAt}
       />
@@ -150,7 +149,7 @@ export function Landing({
           <h2>Connect your agent.</h2>
           <ActionLink href="/mcp">Connect with MCP</ActionLink>
           <p>
-            Search skills, read instructions, and prepare exports
+            Find a task kit and read its selected instructions
             <br />
             without leaving your agent’s conversation.
           </p>

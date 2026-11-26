@@ -5,9 +5,10 @@ import { PHASE_DEVELOPMENT_SERVER } from "next/constants";
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
+  serverExternalPackages: ["@modelcontextprotocol/sdk"],
   outputFileTracingRoot: path.resolve(process.cwd(), ".."),
   outputFileTracingIncludes: {
-    "/*": ["../registry/**/*.json", "../skills/**/*"],
+    "/*": ["../registry/**/*.json", "../skills/**/*", "../catalog/federated/**/*"],
   },
   experimental: {
     optimizePackageImports: ["lucide-react", "framer-motion"],

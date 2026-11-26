@@ -12,11 +12,9 @@ import { formatDate } from "@/lib/catalog";
 
 gsap.registerPlugin(ScrollTrigger);
 export function KineticHero({
-  skills,
   resources,
   generatedAt,
 }: {
-  skills: number;
   resources: number;
   generatedAt: string;
 }) {
@@ -66,11 +64,10 @@ export function KineticHero({
               </span>
             </h1>
             <p>
-              Find instructions for your next task, browse developer tools,
-              or bring the whole catalog into your agent with MCP.
+              Describe your task to find the skills and references your agent can use, one stage at a time.
             </p>
             <div className="hero-action-row">
-              <ActionLink href="/skills">{`Explore ${skills} skills`}</ActionLink>
+              <ActionLink href="/mcp">Find my task kit</ActionLink>
               <Link href="/resources" className="hero-secondary">
                 {resources} resources <ArrowUpRight size={15} />
               </Link>
@@ -84,18 +81,18 @@ export function KineticHero({
             onSubmit={(event) => {
               event.preventDefault();
               router.push(
-                `/skills${query ? `?q=${encodeURIComponent(query)}` : ""}`,
+                `/mcp${query ? `?task=${encodeURIComponent(query)}` : ""}`,
               );
             }}
           >
             <Search size={18} />
             <input
-              aria-label="Search the skill library"
-              placeholder="Find a skill. Start with a task."
+              aria-label="Describe your task"
+              placeholder="What are you making or changing?"
               value={query}
               onChange={(event) => setQuery(event.target.value)}
             />
-            <button aria-label="Search skills">
+            <button aria-label="Find a task kit">
               <ArrowUpRight size={18} />
             </button>
           </form>

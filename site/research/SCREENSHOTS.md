@@ -30,3 +30,11 @@ Loaded homepage sections and selected interaction states, captured November 17, 
 - [list](screenshots/shutabug-list.png)
 - [next](screenshots/shutabug-next.png)
 
+
+### Additional Shutabug states, November 19
+
+- [Loaded print shop](screenshots/shutabug-print-shop.png)
+- [Next print collection](screenshots/shutabug-prints-next.png)
+- [Opened print collection](screenshots/shutabug-print-collection.png)
+- [Info page opening](screenshots/shutabug-info.png)
+- [Info page after scrolling](screenshots/shutabug-info-scroll.png)

@@ -5,3 +5,5 @@ node_modules/
 .env*
 *.tsbuildinfo
 .DS_Store
+catalog/federated/mirror/
+bench/results-private/

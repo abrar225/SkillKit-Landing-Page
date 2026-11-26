@@ -14,7 +14,7 @@
  *   vibe-skills resources [category] [query]
  *   vibe-skills scan [directory]
  *   vibe-skills validate [--verbose]
- *   vibe-skills export --target <claude|cursor|antigravity|agents> [--ids a,b] [--out dir] [--force]
+ *   vibe-skills export --target <claude|cursor|antigravity|agents> (--ids a,b | --all) [--out dir] [--force]
  */
 
 const fs = require('fs');
@@ -62,8 +62,13 @@ function flagValue(index, flag) {
 
 for (let i = 0; i < argv.length; i += 1) {
   const arg = argv[i];
-  if (arg === '--json') flags.json = true;
+  if (arg === '--focus') { flags.focus = flagValue(i, arg); i++; continue; }
+  if (arg === '--lock') flags.lock = true;
+  else if (arg === '--upstream') flags.upstream = true;
+  else if (arg === '--project') { flags.project = flagValue(i, arg); i += 1; }
+  else if (arg === '--json') flags.json = true;
   else if (arg === '--featured') flags.featured = true;
+  else if (arg === '--all') flags.all = true;
   else if (arg === '--force') flags.force = true;
   else if (arg === '--verbose') flags.verbose = true;
   else if (arg === '--intent-json') { flags.intentJson = flagValue(i, arg); i += 1; }
@@ -134,16 +139,17 @@ function isWithin(parent, child) {
   return relative === '' || (!relative.startsWith(`..${path.sep}`) && relative !== '..' && !path.isAbsolute(relative));
 }
 
-function sameTree(source, destination) {
+function installedDigest(destination) {
   try {
     const stat = fs.lstatSync(destination);
-    return stat.isDirectory() && !stat.isSymbolicLink() && treeDigest(source) === treeDigest(destination);
+    return stat.isDirectory() ? treeDigest(destination) : null;
   } catch (error) {
-    if (error.code === 'ENOENT') return false;
+    if (error.code === 'ENOENT') return null;
     throw error;
   }
 }
 
+async function main() {
 switch (command) {
   case 'list': {
     const domainFilter = positional[0];
@@ -332,7 +338,7 @@ switch (command) {
     const missing = [];
     for (const id of recommended) {
       const skill = skills.find((s) => s.id === id);
-      if (skill) found.push(skill);
+      if (skill && require('../lib/catalog-policy').mayDeliver(skill)) found.push(skill);
       else missing.push(id);
     }
 
@@ -363,10 +369,14 @@ switch (command) {
 
   case 'export': {
     const targets = require('../lib/export-layout');
+    const { mayDeliver } = require('../lib/catalog-policy');
+    const { readCuratedAssets, writeAsset } = require('../lib/curated-assets');
     const target = flags.target;
     if (!Object.hasOwn(targets, target)) {
-      fail(`usage: vibe-skills export --target <${Object.keys(targets).join('|')}> [--ids a,b] [--out dir] [--force]`);
+      fail(`usage: vibe-skills export --target <${Object.keys(targets).join('|')}> (--ids a,b | --all) [--out dir] [--force]`);
     }
+    if (flags.all && flags.ids !== undefined) fail('Choose --ids or --all.');
+    if (!flags.all && flags.ids === undefined) fail('Select skills with --ids domain/skill. Use --all for an intentional full export.');
     if (flags.ids !== undefined && !flags.ids.trim()) fail('--ids must contain at least one skill ID');
     const ids = flags.ids ? [...new Set(flags.ids.split(',').map((s) => s.trim()).filter(Boolean))] : null;
     if (ids && ids.length === 0) fail('--ids must contain at least one skill ID');
@@ -376,7 +386,8 @@ switch (command) {
           if (!skill) fail(`no skill matches "${id}"`);
           return skill;
         })
-      : skills;
+      : skills.filter(mayDeliver);
+    if (chosen.some(s => !mayDeliver(s))) fail('Requested skill is metadata-only under the catalog license policy.');
     const targetDir = targets[target];
     const outRoot = flags.out
       ? path.resolve(flags.out, targetDir)
@@ -416,24 +427,46 @@ switch (command) {
     const written = [];
     const retained = [];
     const skipped = [];
+    const expectedDigests = new Map();
+    const previousDigests = new Map((Array.isArray(previous.verified) ? previous.verified : []).map(record => [record?.id, record?.sha256]));
     fs.mkdirSync(outRoot, { recursive: true });
-    for (const skill of chosen) {
-      const source = path.join(repoRoot, skill.path);
-      // Flatten export: agents expect skills directly inside the target directory
-      const dest = path.join(outRoot, path.basename(skill.path));
-      if (fs.existsSync(dest) && !flags.force) {
-        if (sameTree(source, dest)) retained.push(skill.id);
-        else skipped.push({ id: skill.id, reason: 'Existing directory differs from the catalog; use --force to replace it.' });
-        continue;
-      }
+    function prepareSkill(skill) {
       const staging = fs.mkdtempSync(path.join(outRoot, '.vibe-skills-stage-'));
-      const stagedSkill = path.join(staging, 'skill');
+      const directory = path.join(staging, 'skill');
+      try {
+        const { assets, generatedNotice } = readCuratedAssets(repoRoot, skill.id);
+        for (const asset of assets) writeAsset(directory, asset);
+        const legacy = generatedNotice ? treeDigest(directory) : null;
+        if (generatedNotice) writeAsset(directory, generatedNotice);
+        expectedDigests.set(skill.id, { current: treeDigest(directory), legacy });
+        return { staging, directory, generatedNotice };
+      } catch (error) {
+        fs.rmSync(staging, { recursive: true, force: true });
+        throw error;
+      }
+    }
+    function isOwnedLegacy(id, actual, legacy) {
+      return legacy && actual === legacy && previous.skills.includes(id) && previousDigests.get(id) === actual;
+    }
+    for (const skill of chosen) {
+      // Flatten export: agents expect skills directly inside the target directory.
+      const dest = path.join(outRoot, path.basename(skill.path));
+      const { staging, directory, generatedNotice } = prepareSkill(skill);
       const backup = path.join(staging, 'previous');
       let preserveBackup = false;
       try {
-        fs.cpSync(source, stagedSkill, { recursive: true, verbatimSymlinks: true });
+        if (fs.existsSync(dest) && !flags.force) {
+          const actual = installedDigest(dest);
+          const { current, legacy } = expectedDigests.get(skill.id);
+          if (actual === current) retained.push(skill.id);
+          else if (isOwnedLegacy(skill.id, actual, legacy)) {
+            fs.linkSync(path.join(directory, generatedNotice.name), path.join(dest, generatedNotice.name));
+            written.push(skill.id);
+          } else skipped.push({ id: skill.id, reason: 'Existing directory differs from the catalog; use --force to replace it.' });
+          continue;
+        }
         if (fs.existsSync(dest)) fs.renameSync(dest, backup);
-        try { fs.renameSync(stagedSkill, dest); }
+        try { fs.renameSync(directory, dest); }
         catch (error) {
           if (fs.existsSync(backup)) {
             try { fs.renameSync(backup, dest); }
@@ -452,8 +485,20 @@ switch (command) {
     const unverified = [];
     for (const id of trackedIds) {
       const skill = skills.find((candidate) => candidate.id === id);
-      if (skill && sameTree(path.join(repoRoot, skill.path), path.join(outRoot, path.basename(skill.path)))) verified.push(skill);
-      else unverified.push({ id, reason: skill ? 'Missing or different from the current catalog.' : 'Not present in the current catalog.' });
+      if (skill && mayDeliver(skill)) {
+        const directory = path.basename(skill.path);
+        const actual = installedDigest(path.join(outRoot, directory));
+        if (actual && !expectedDigests.has(id)) {
+          const { staging } = prepareSkill(skill);
+          fs.rmSync(staging, { recursive: true, force: true });
+        }
+        const { current, legacy } = expectedDigests.get(id) || {};
+        if (actual && (actual === current || isOwnedLegacy(id, actual, legacy))) {
+          verified.push({ id, directory, sha256: actual });
+          continue;
+        }
+      }
+      unverified.push({ id, reason: skill ? 'Missing or different from the current catalog.' : 'Not present in the current catalog.' });
     }
     const manifest = {
       schemaVersion: '2.0.0',
@@ -462,7 +507,7 @@ switch (command) {
       registryGeneratedAt: skillsFile.generatedAt,
       requestedSkills: chosen.map((skill) => skill.id),
       skills: verified.map((skill) => skill.id),
-      verified: verified.map((skill) => ({ id: skill.id, directory: path.basename(skill.path), sha256: treeDigest(path.join(repoRoot, skill.path)) })),
+      verified,
       written,
       retained,
       skipped,
@@ -479,14 +524,57 @@ switch (command) {
     break;
   }
 
+  case 'verify-lock': {
+    const result = require('../lib/kit-delivery').verifyLock(JSON.parse(fs.readFileSync(positional[0] || 'skillkit.lock.json', 'utf8')));
+    console.log(JSON.stringify(result));
+    break;
+  }
+  case 'get': {
+    const id = positional[0];
+    if (positional.length !== 1) fail('Use get with one exact skill ID.');
+    const delivery = require('../lib/kit-delivery');
+    if (flags.out) {
+      const stream = await require('../lib/kit-archive').archive(id, repoRoot);
+      const file = await require('../client/output').saveArchive(stream, flags.out, id);
+      console.log(file);
+    } else console.log(JSON.stringify(require('../lib/focused-skill').focusedSkill(await delivery.getSkill(id), flags.focus)));
+    break;
+  }
+  case 'use':
+  case 'handoff':
+  case 'explain':
+  case 'find':
+  case 'find-kit':
+  case 'get-kit':
   case 'recommend': {
     const { createRouter } = require('../lib/task-router');
+    const kitId = command === 'get-kit' ? positional.shift() : undefined;
     const task = positional.join(' ');
     if (task.length > 8000 || (flags.stack || '').length > 200) fail('task or stack exceeds the routing input limit');
     try {
       if (flags.intentJson?.length > 12000) fail('intent JSON exceeds the routing input limit');
       const intent = flags.intentJson === undefined ? undefined : JSON.parse(flags.intentJson);
-      const plan = createRouter(skills, resources)({ task, workflow: flags.workflow, stack: flags.stack, intent });
+      const input = { task, ...(flags.workflow ? {workflow: flags.workflow} : {}), ...(flags.stack ? {stack: flags.stack} : {}), ...(intent !== undefined ? {intent} : {}) };
+      if (flags.project) input.stack = [input.stack, require('../lib/project-context').detect(flags.project)].filter(Boolean).join(', ');
+      if (command === 'find-kit' || command === 'get-kit') {
+        const { discoverKitCards, getKit } = require('../lib/kit-cards');
+        const result = command === 'find-kit' ? await discoverKitCards({ ...input, ...(flags.upstream ? { upstream: true } : {}) }) :
+          getKit({ kitId, request: input });
+        console.log(JSON.stringify(result));
+        break;
+      }
+      if (command !== 'recommend') {
+        const { findKit, formatKit, explainKit } = require('../lib/task-kit');
+        const explained = ['handoff','explain'].includes(command) ? explainKit(input) : null;
+        const kit = explained ? explained.kit : findKit(input);
+        const delivery = require('../lib/kit-delivery');
+        if (flags.lock) fs.writeFileSync('skillkit.lock.json', JSON.stringify(delivery.makeLock(kit), null, 2) + '\n', { flag: 'wx', mode: 0o600 });
+        if (command === 'handoff') console.log(await delivery.handoff(kit, repoRoot, explained.packs, task));
+        else if (command === 'explain') console.log(JSON.stringify(explained, null, 2));
+        else console.log(flags.json || command === 'use' ? JSON.stringify(kit) : formatKit(kit));
+        break;
+      }
+      const plan = createRouter(skills, resources)(input);
       if (flags.json) console.log(JSON.stringify(plan, null, 2));
       else if (plan.status !== 'ready') {
         console.log(plan.question || plan.next);
@@ -524,14 +612,14 @@ switch (command) {
   }
 
   case 'mcp-check': {
-    const result = spawnSync(process.execPath, [path.join(repoRoot, 'scripts', 'check-mcp.js')], { stdio: 'inherit' });
+    const result = spawnSync(process.execPath, [path.join(repoRoot, 'scripts', 'check-mcp.js'), ...positional], { stdio: 'inherit' });
     if (result.error) fail(result.error.message);
     process.exitCode = result.status ?? 1;
     break;
   }
 
   case 'agent-rule':
-    console.log(require('../lib/task-router').instructions);
+    console.log(require('../lib/task-router').agentRule);
     break;
 
   case 'mcp': {
@@ -571,15 +659,24 @@ Usage:
   vibe-skills resources [category] [query]          Browse the resource catalog
   vibe-skills scan [directory] [--json]             Recommend skills for a project
   vibe-skills validate [--verbose]                  Verify registries against disk
+  vibe-skills find "<brief>" [--workflow id | --intent-json json] [--json]
+                                                    Select a kit without installing files
+  vibe-skills find-kit "<brief>"                    Print compact cards for the brief
+  vibe-skills get-kit <kit-id> "<brief>"             Expand a card using the original routing arguments
   vibe-skills recommend [task] [--workflow id | --intent-json json] [--stack stack] [--json]
                                                     Choose skills, resources, and verification steps
+  vibe-skills use "<brief>" [--lock] [--project dir]  Print a small JSON kit
+  vibe-skills handoff "<brief>"                       Copyable instructions and verification checks
+  vibe-skills get <id> [--out directory]              Read one skill or request its archive
+  vibe-skills explain "<brief>"                       Explain coverage and constraints
+  vibe-skills verify-lock [file]                      Check selected content against its pins
   vibe-skills mcp-config [--target json|codex]       Print local MCP settings
-  vibe-skills mcp-check                             Verify local stdio tools and intent routing
+  vibe-skills mcp-check [endpoint]                  Verify stdio or Streamable HTTP kit discovery
   vibe-skills agent-rule                            Print the project routing instruction
   vibe-skills mcp                                   Run the MCP server over stdio
   vibe-skills stats                                 Totals and license breakdown
   vibe-skills export --target <claude|cursor|antigravity|agents>
-                      [--ids a,b] [--out dir] [--force]
+                      (--ids a,b | --all) [--out dir] [--force]
                                                     Copy skills into an agent layout
 
 Regenerate the registries after adding a skill or resource:
@@ -588,3 +685,5 @@ Regenerate the registries after adding a skill or resource:
     break;
   }
 }
+}
+main().catch(error => fail(error.message));

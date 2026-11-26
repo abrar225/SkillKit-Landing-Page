@@ -19,7 +19,6 @@
 const fs = require('fs');
 const path = require('path');
 const { createRouter, workflowIds, instructions, skillCompatibility, intentSchema } = require('../lib/task-router');
-const { listFiles, readSkillFile } = require('../lib/skill-files');
 const { AjvJsonSchemaValidator } = require('@modelcontextprotocol/sdk/validation/ajv');
 
 const { Server } = require('@modelcontextprotocol/sdk/server/index.js');
@@ -34,20 +33,20 @@ const {
 } = require('@modelcontextprotocol/sdk/types.js');
 
 const REPO_ROOT = path.resolve(__dirname, '..');
-const SKILLS_FILE = path.join(REPO_ROOT, 'registry', 'skills.json');
-const DOMAINS_FILE = path.join(REPO_ROOT, 'registry', 'domains.json');
-const RESOURCES_FILE = path.join(REPO_ROOT, 'registry', 'resources.json');
-
 const TARGETS = require('../lib/export-layout');
+const { inputSchema } = require('../lib/task-kit');
+const { discoverKitCards, getKit, cardInputSchema, getKitSchema } = require('../lib/kit-cards');
+const delivery = require('../lib/kit-delivery');
+const { mayDeliver } = require('../lib/catalog-policy');
+const { curatedInventory } = require('../lib/curated-assets');
 
 function readJson(file) {
   return JSON.parse(fs.readFileSync(file, 'utf8'));
 }
 
-const skillsRegistry = readJson(SKILLS_FILE);
-const domainsRegistry = readJson(DOMAINS_FILE);
-const resourcesRegistry = readJson(RESOURCES_FILE);
-
+const skillsRegistry = require('../registry/skills.json');
+const domainsRegistry = require('../registry/domains.json');
+const resourcesRegistry = require('../registry/resources.json');
 const skills = skillsRegistry.skills;
 const domains = domainsRegistry.domains;
 const resources = resourcesRegistry.resources;
@@ -59,13 +58,6 @@ const clampLimit = (value, fallback = 25, max = 100) => {
   if (!Number.isFinite(parsed) || parsed <= 0) return fallback;
   return Math.max(1, Math.min(Math.floor(parsed), max));
 };
-
-function exportFiles(directory, prefix = '') {
-  return fs.readdirSync(directory, { withFileTypes: true }).flatMap((entry) => {
-    const relative = prefix ? `${prefix}/${entry.name}` : entry.name;
-    return entry.isDirectory() ? exportFiles(path.join(directory, entry.name), relative) : [relative];
-  }).sort();
-}
 
 // Keep the human-readable POSIX command safe for paths containing spaces or shell characters.
 function shellQuote(value) {
@@ -88,13 +80,13 @@ function publicSkill(skill) {
   };
 }
 
-function textResult(payload) {
+function textResult(payload, compact = false) {
   return {
     structuredContent: payload,
     content: [
       {
         type: 'text',
-        text: typeof payload === 'string' ? payload : JSON.stringify(payload, null, 2),
+        text: typeof payload === 'string' ? payload : JSON.stringify(payload, null, compact ? undefined : 2),
       },
     ],
   };
@@ -124,6 +116,19 @@ function resolveSkill(id) {
 }
 
 const tools = [
+  {
+    name: 'find_kit',
+    description: 'Start here. Find relevant skills, reference links and checks for a creative or technical brief. Supply structured intent when you know the deliverables and constraints. Resolve a clarification from conversation context, asking the user only if necessary.',
+    inputSchema: cardInputSchema,
+  },
+  { name: 'get_kit', description: 'Expand a kit returned by find_kit. Pass its exact kitId and the original routing request.',
+    inputSchema: getKitSchema },
+  { name: 'explain_match', description: 'Explain selected and rejected matches and coverage gaps.', inputSchema },
+  { name: 'get_resource', description: 'Look up one resource by exact ID and inspect its terms and purpose.',
+    inputSchema: { type: 'object', properties: { id: { type: 'string', minLength: 1, maxLength: 150 } }, required: ['id'], additionalProperties: false } },
+  { name: 'report_outcome', description: 'Share a result only with the user’s explicit consent. Stores catalog IDs and a rating when operator collection is enabled.',
+    inputSchema: { type: 'object', properties: { consent: { const: true }, result: { enum: ['useful','mixed','unhelpful'] },
+      ids: { type: 'array', maxItems: 12, items: { type: 'string', maxLength: 150 } } }, required: ['consent','result'], additionalProperties: false } },
   {
     name: 'recommend_workflow',
     description: 'Start here for any developer task. Interpret the user request in context and pass the structured intent. Returns applicable stages, exact skill IDs, resources, and checks. A raw task alone returns choices without inferring a workflow.',
@@ -180,6 +185,8 @@ const tools = [
       type: 'object',
       properties: {
         id: { type: 'string', description: 'Skill id such as engineering-ops/tdd.' },
+        focus: { type: 'string', maxLength: 8000, description: 'Optional task focus for short verbatim source excerpts. Omit for the full file.' },
+        compact: { type: 'boolean', description: 'Use an exact ID and omit the per-file integrity ledger from provenance.' },
       },
       required: ['id'],
       additionalProperties: false,
@@ -235,17 +242,23 @@ const tools = [
   },
 ];
 
-async function callTool(name, args) {
+async function callTool(name, args, remote, root, endpoint) {
   switch (name) {
+    case 'find_kit':
+      return require('../lib/kit-cards').discoveryResult(await discoverKitCards(args));
+    case 'get_kit':
+      return textResult(getKit(args));
+
     case 'recommend_workflow':
       return textResult(recommendWorkflow(args));
 
-    case 'read_skill_file': {
-      const skill = skills.find(({ id }) => id === args.id);
-      if (!skill) return errorResult('Use an exact skill ID returned by recommend_workflow or search_skills.');
-      const content = readSkillFile(path.join(REPO_ROOT, skill.path), args.file);
-      return textResult({ id: skill.id, file: args.file, content });
+    case 'get_resource': {
+      const resource = delivery.getResource(args.id);
+      return resource ? textResult(resource) : errorResult('Unknown resource ID.');
     }
+    case 'explain_match': return textResult(require('../lib/task-kit').explainKit(args));
+    case 'report_outcome': return textResult(delivery.reportOutcome(args));
+    case 'read_skill_file': return textResult(await delivery.getSkill(args.id, args.file, root));
 
     case 'search_skills': {
       const query = lower(args.query).trim();
@@ -277,23 +290,17 @@ async function callTool(name, args) {
     }
 
     case 'get_skill': {
-      const skill = resolveSkill(args.id);
-      if (!skill) return errorResult(`No skill matches "${args.id}". Use search_skills to find one.`);
-
-      const skillDir = path.join(REPO_ROOT, skill.path);
-      const skillFile = path.join(skillDir, 'SKILL.md');
-      const sourceFile = path.join(skillDir, 'SOURCE.json');
-      const instructions = fs.existsSync(skillFile) ? fs.readFileSync(skillFile, 'utf8') : '';
-      const source = fs.existsSync(sourceFile) ? readJson(sourceFile) : null;
-      const supportingFiles = listFiles(skillDir);
-
-      return textResult({
-        skill: publicSkill(skill),
-        instructions,
-        provenance: source,
-        supportingFiles: supportingFiles.slice(0, 60),
-        supportingFileCount: supportingFiles.length,
-      });
+      const skill = remote ? null : resolveSkill(args.id);
+      const id = skill?.id || args.id;
+      const detail = await delivery.getSkill(id, undefined, root);
+      if (detail.delivery === 'metadata-only') return textResult(detail);
+      if (endpoint) detail.archiveUrl = endpoint + '/api/kit?' + new URLSearchParams({ id, format: 'archive' });
+      if (skill && !args.compact) {
+        detail.skill = publicSkill(skill);
+        detail.provenance = readJson(path.join(root, skill.path, 'SOURCE.json'));
+        delete detail.provenance.originalPath;
+      }
+      return textResult(require('../lib/focused-skill').focusedSkill(detail, args.focus), true);
     }
 
     case 'list_domains':
@@ -313,6 +320,7 @@ async function callTool(name, args) {
     case 'export_skill': {
       const skill = resolveSkill(args.id);
       if (!skill) return errorResult(`No skill matches "${args.id}". Use search_skills to find one.`);
+      if (!mayDeliver(skill)) return textResult(delivery.restricted(skill));
       const target = lower(args.target);
       if (!Object.hasOwn(TARGETS, target)) {
         return errorResult(`Unknown target "${args.target}". Valid targets: ${Object.keys(TARGETS).join(', ')}`);
@@ -321,7 +329,10 @@ async function callTool(name, args) {
       const sourceDir = path.join(REPO_ROOT, skill.path);
       const project = args.project ? path.resolve(args.project) : process.cwd();
       const destination = path.join(project, TARGETS[target], path.basename(skill.path));
-      const files = exportFiles(sourceDir);
+      const inventory = curatedInventory(REPO_ROOT, skill.id);
+      const files = [inventory.provenance.name, ...inventory.files];
+      if (!inventory.noticeFiles.length) files.push(inventory.fallback().file);
+      files.sort();
       const commandArgs = [path.join(REPO_ROOT, 'bin', 'vibe-skills.js'), 'export', '--target', target, '--ids', skill.id, '--out', project];
 
       return textResult({
@@ -371,31 +382,38 @@ async function callTool(name, args) {
   }
 }
 
-async function main() {
+const remoteNames = new Set(['find_kit', 'get_kit', 'get_skill', 'read_skill_file', 'explain_match', 'get_resource', 'report_outcome']);
+const remoteInstructions = 'Call find_kit with the current brief. Supply structured intent from the conversation for compound tasks, explicit constraints or known project context. Resolve a question using known context first. Expand a selected card with get_kit if needed. Read the exact skill ID for the current stage with get_skill, then read_skill_file only for referenced text. Use the resource links where relevant. The kit is read-only.';
+
+const validator = new AjvJsonSchemaValidator();
+const validators = new Map(tools.map((tool) => [tool.name, validator.getValidator(tool.inputSchema)]));
+
+function createServer({ remote = false, root = REPO_ROOT, endpoint } = {}) {
+  const activeTools = remote ? tools.filter((tool) => remoteNames.has(tool.name)).map((tool) =>
+    tool.name === 'get_skill' ? { ...tool, description: 'Read one exact skill ID, its provenance and a preview of supporting file names.' } : tool) : tools;
+  const guidance = remote ? remoteInstructions : instructions;
   const server = new Server(
     { name: 'vibe-skills', version: require('../package.json').version },
     {
       capabilities: { tools: {}, prompts: {} },
-      instructions,
+      instructions: guidance,
     }
   );
 
-  const validator = new AjvJsonSchemaValidator();
-  const validateArgs = new Map(tools.map((tool) => [tool.name, validator.getValidator(tool.inputSchema)]));
   const annotations = { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false };
   server.setRequestHandler(ListToolsRequestSchema, async () => ({
-    tools: tools.map((tool) => ({ ...tool, annotations })),
+    tools: activeTools.map((tool) => ({ ...tool, annotations: { ...annotations, openWorldHint: ['find_kit','get_skill','read_skill_file'].includes(tool.name), ...(tool.name === 'report_outcome' ? { readOnlyHint: false, idempotentHint: false } : {}) } })),
   }));
 
   const prompt = {
     name: 'skillkit_start',
-    description: 'Use SkillKit to select and apply skills for the current developer task.',
+    description: 'Use SkillKit to select and apply skills for the current task.',
     arguments: [{ name: 'task', description: 'Optional task brief. Otherwise use the existing conversation.' }],
   };
   server.setRequestHandler(ListPromptsRequestSchema, async () => ({ prompts: [prompt] }));
   server.setRequestHandler(GetPromptRequestSchema, async ({ params }) => {
     if (params.name !== prompt.name) throw new McpError(ErrorCode.InvalidParams, 'Unknown prompt: ' + params.name);
-    const messages = [{ role: 'user', content: { type: 'text', text: instructions } }];
+    const messages = [{ role: 'user', content: { type: 'text', text: guidance } }];
     if (params.arguments?.task) {
       if (params.arguments.task.length > 8000) throw new McpError(ErrorCode.InvalidParams, 'Task exceeds 8000 characters.');
       messages.push({ role: 'user', content: { type: 'text', text: params.arguments.task } });
@@ -406,22 +424,30 @@ async function main() {
   server.setRequestHandler(CallToolRequestSchema, async (request) => {
     const { name, arguments: args } = request.params;
     try {
-      const validate = validateArgs.get(name);
+      const validate = (!remote || remoteNames.has(name)) && validators.get(name);
       if (!validate) return errorResult(`Unknown tool "${name}".`);
       const result = validate(args || {});
       if (!result.valid) return errorResult('Invalid arguments: ' + result.errorMessage);
-      return await callTool(name, result.data);
+      return await callTool(name, result.data, remote, root, endpoint);
     } catch (err) {
+      if (remote && err.code) return errorResult('The catalog file is unavailable.');
       return errorResult(`Tool ${name} failed: ${err.message}`);
     }
   });
 
+  return server;
+}
+
+async function main() {
+  const server = createServer();
   const transport = new StdioServerTransport();
   await server.connect(transport);
   console.error(`vibe-skills MCP server ready: ${skills.length} skills, ${domains.length} domains, ${resources.length} resources`);
 }
 
-main().catch((err) => {
+module.exports = { createServer };
+
+if (require.main === module) main().catch((err) => {
   console.error(`vibe-skills MCP server failed: ${err.stack || err.message}`);
   process.exit(1);
 });
