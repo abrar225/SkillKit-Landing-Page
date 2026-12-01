@@ -1,11 +1,9 @@
+import { pageMetadata } from "@/lib/seo";
 import { Stack } from "@astryxdesign/core/Stack";
 import { IntegrationPage } from "@/components/mcp/IntegrationPage";
 import snapshot from "../../../catalog/federated/snapshot.json";
 
-export const metadata = {
-  title: "Find a task kit | SkillKit",
-  description: "Select skills and resources for your brief and connect your agent to SkillKit.",
-};
+export const metadata = pageMetadata("/mcp", "Find a task kit | SkillKit", "Select skills and resources for your brief and connect your agent to SkillKit.");
 
 export default async function Page({ searchParams }: {
   searchParams: Promise<{ task?: string | string[] }>;

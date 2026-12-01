@@ -1698,6 +1698,18 @@
     "docker-build-practices": {
       "sourceUrl": "https://docs.docker.com/build/building/best-practices/",
       "siteName": "Docker build best practices"
+    },
+    "awesome-open-geo": {
+      "sourceUrl": "https://github.com/cloudapp-dev/awesome-open-geo"
+    },
+    "google-ai-search-guide": {
+      "sourceUrl": "https://developers.google.com/search/docs/fundamentals/ai-optimization-guide"
+    },
+    "marketing-skills-seo-audit": {
+      "sourceUrl": "https://github.com/coreyhaines31/marketingskills/tree/main/skills/seo-audit"
+    },
+    "marketing-skills-ai-seo": {
+      "sourceUrl": "https://github.com/coreyhaines31/marketingskills/tree/main/skills/ai-seo"
     }
   }
 }

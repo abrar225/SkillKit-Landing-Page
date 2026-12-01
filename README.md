@@ -1,14 +1,15 @@
 # SkillKit website
 
-Private website source and the catalog snapshot it consumes. The Next.js application is in `site/`; `registry/` and `skills/` provide the content and provenance used by its pages and API.
+The private Next.js implementation and runtime catalog for [SkillKit](https://skilllkit.vercel.app/). The application lives in `site/` and builds the supplied Vite Playbook in `site/motion-playbook-source/`. The shared registry, skills, and catalog power the site and its agent tools.
 
 ```sh
 npm ci
-cd site
-npm ci
-npm run typecheck
-npm run build
-npm run dev
+npm --prefix site ci
+npm --prefix site/motion-playbook-source ci
+npm --prefix site run build
+npm --prefix site run dev
 ```
 
-For Vercel, configure the project root directory as `site` and enable access to files outside the root directory. Refresh the catalog snapshot from the public SkillKit repository when updating content.
+Vercel builds from `site` with repository-root access for catalog and skill files. Its install command installs all three locked packages. Set `SKILLKIT_SITE_URL` to the public site origin for canonical URLs and the sitemap. Update the catalog snapshot from the [public SkillKit repository](https://github.com/abrar225/SkillKit) when publishing shared catalog or routing changes.
+
+[Website and catalog checks](site/README.md)

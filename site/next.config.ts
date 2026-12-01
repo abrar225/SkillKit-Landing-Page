@@ -10,6 +10,12 @@ const nextConfig: NextConfig = {
   outputFileTracingIncludes: {
     "/*": ["../registry/**/*.json", "../skills/**/*", "../catalog/federated/**/*"],
   },
+  async headers() {
+    return ["index.html", "preview.html"].map((file) => ({
+      source: `/motion-playbook/${file}`,
+      headers: [{ key: "X-Robots-Tag", value: "noindex" }],
+    }));
+  },
   experimental: {
     optimizePackageImports: ["lucide-react", "framer-motion"],
   },

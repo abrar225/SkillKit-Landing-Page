@@ -3,3 +3,4 @@ node_modules/
 .next-dev/
 .work/
 *.tsbuildinfo
+/public/motion-playbook/

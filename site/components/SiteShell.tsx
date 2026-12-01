@@ -38,6 +38,7 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
           <nav aria-label="Footer">
             <Link href="/skills">Browse skills</Link>
             <Link href="/resources">Find resources</Link>
+            <Link href="/playbook" prefetch={false}>Motion Playbook</Link>
             <Link href="/mcp">Connect with MCP</Link>
             <a href="/llms.txt">Agent guide</a>
             <a

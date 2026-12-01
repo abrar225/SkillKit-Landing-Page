@@ -2,7 +2,7 @@ import path from "node:path";
 
 // Shared with the public repository's standalone server and CLI.
 const { handleRequest } = require("../../lib/kit-http") as {
-  handleRequest(request: Request, catalogRoot: string): Promise<Response>;
+  handleRequest(request: Request, catalogRoot: string, options: { website: boolean }): Promise<Response>;
 };
 
 export function serveKit(request: Request) {
@@ -20,5 +20,5 @@ export function serveKit(request: Request) {
   } else if (authority !== url.host) {
     return new Response("Configure SKILLKIT_ORIGIN for this host.", { status: 403 });
   }
-  return handleRequest(new Request(url, request), path.resolve(process.cwd(), ".."));
+  return handleRequest(new Request(url, request), path.resolve(process.cwd(), ".."), { website: true });
 }

@@ -17,6 +17,7 @@ type CandidateCard = {
 };
 
 type Kit = {
+  motion?: ({ id: string; title: string; path: string } | string)[];
   kitId?: string;
   status: string;
   question?: string;
@@ -155,6 +156,19 @@ export function IntegrationPage({ initialTask, catalogStatus }: { initialTask: s
                 </section>}
                 {Boolean(kit.stages?.length) && <section><h3 className="mb-2 font-semibold">Checks</h3>
                   <ol className="list-decimal space-y-2 pl-5">{kit.stages?.map((s) => <li key={s.id}>{s.check}</li>)}</ol></section>}
+                {Boolean(kit.motion?.length) && <section>
+                  <h3 className="mb-2 font-mono text-xs uppercase tracking-wide text-bone-muted">Motion Playbook examples</h3>
+                  <ul className="space-y-2">
+                    {kit.motion?.map((entry) => {
+                      const item = typeof entry === "string"
+                        ? { id: entry, path: `/playbook/${entry}`, title: entry.replaceAll("-", " ") } : entry;
+                      return <li key={item.id}>
+                        <a href={item.path} className="underline underline-offset-4">{item.title}</a>
+                        {" · "}<a href={`/api/kit?motion=${item.id}&format=markdown`} className="underline underline-offset-4">Prompt</a>
+                      </li>;
+                    })}
+                  </ul>
+                </section>}
                 {handoff ? <CopyButton value={handoff} label="Copy kit with instructions" /> :
                   <Button label="Prepare kit for a text-only chat" variant="secondary" isDisabled={busy} onClick={prepareHandoff} />}
               </Stack>}

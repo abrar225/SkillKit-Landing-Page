@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { usePathname } from "next/navigation";
 
 const colors = ["#a5b67c", "#9d95c7", "#82a9a0"];
 const clamp = (value: number, min: number, max: number) =>
@@ -9,9 +10,11 @@ const clamp = (value: number, min: number, max: number) =>
 type Point = { x: number; y: number };
 
 export function SiteBackdrop() {
+  const playbook = usePathname() === "/playbook";
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
+    if (playbook) return;
     const canvas = canvasRef.current;
     const ctx = canvas?.getContext("2d");
     if (!canvas || !ctx) return;
@@ -149,7 +152,7 @@ export function SiteBackdrop() {
       document.removeEventListener("visibilitychange", schedule);
       motion.removeEventListener("change", onPreference);
     };
-  }, []);
+  }, [playbook]);
 
-  return <canvas ref={canvasRef} className="site-signal-field" aria-hidden="true" />;
+  return playbook ? null : <canvas ref={canvasRef} className="site-signal-field" aria-hidden="true" />;
 }

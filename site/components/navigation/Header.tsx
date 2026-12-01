@@ -10,6 +10,7 @@ import {
   useMotionValueEvent,
   useReducedMotion,
 } from "framer-motion";
+import { MotionPlaybookToggle } from "./MotionPlaybookToggle";
 import { ActionLink } from "../motion/ActionLink";
 const links = [
   { href: "/", label: "Discover" },
@@ -83,6 +84,7 @@ export function Header() {
         })}
       </nav>
       <div className="header-actions">
+        <MotionPlaybookToggle />
         <a
           href="https://github.com/abrar225/SkillKit"
           target="_blank"

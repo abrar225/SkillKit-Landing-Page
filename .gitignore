@@ -7,3 +7,7 @@ node_modules/
 .DS_Store
 catalog/federated/mirror/
 bench/results-private/
+
+# Playbook build and browser reports
+/site/motion-playbook-source/dist/
+/site/motion-playbook-source/docs/test-results/

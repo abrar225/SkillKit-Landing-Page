@@ -65,6 +65,8 @@ export function KineticHero({
             </h1>
             <p>
               Describe your task to find the skills and references your agent can use, one stage at a time.
+              For animation examples and reusable prompts, open the{" "}
+              <Link href="/playbook" prefetch={false} className="underline underline-offset-4">Motion Playbook</Link>.
             </p>
             <div className="hero-action-row">
               <ActionLink href="/mcp">Find my task kit</ActionLink>
